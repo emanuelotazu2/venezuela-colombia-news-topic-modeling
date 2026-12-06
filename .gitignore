@@ -1,0 +1,11 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.DS_Store
+# Full text of the news articles (licensed content, not redistributed)
+data/articles/
+data/tables/classified_*.csv
+data/tables/migration_articles.csv
+report/report_files/
+report/*.html

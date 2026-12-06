@@ -1,0 +1,75 @@
+# Venezuela–Colombia Relations through the News: A Topic Modeling Analysis
+
+What do Colombian newspapers talk about when they write about Venezuela, and how do those themes
+change with major political events? This project applies **Latent Dirichlet Allocation (LDA)** topic
+modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador* published in 2017,
+2020 and 2023, and then zooms into the *migration* topic to find its sub-themes.
+
+**Read the report:** `report/report.qmd` (render it with Quarto, see below).
+
+## Approach
+
+1. **Corpus:** articles downloaded from Nexis Uni with the keyword "Venezuela" (2017, 2020, 2023),
+   extracted from PDF.
+2. **Pre-processing:** cleaning, tokenization, Spanish lemmatization and TF-IDF filtering.
+3. **Number of topics:** four model-fitness metrics (`ldatuning`: Griffiths2004, Deveaud2014,
+   CaoJuan2009, Arun2010) pointed to **6 topics**.
+4. **LDA model:** each article is assigned to the topic with the highest gamma value; ambiguous
+   articles (below the average threshold) are excluded.
+5. **Interpretation:** topics were named by reading the most representative articles and top terms,
+   with feedback from the course instructor.
+6. **Over time and a second level:** topic prevalence per year, and the same method applied again to
+   the migration topic.
+
+## Main findings
+
+- Six themes: Colombia–Venezuela diplomacy, environmental degradation, guerrilla, migration, soccer
+  and Venezuelan politics.
+- Within migration, eight sub-themes, from COVID-19 and border security to the Darién route,
+  human trafficking and the effect of US policy changes.
+- A recurring narrative of **vulnerability** in migrant coverage, and a sharp rise in coverage in 2023.
+
+## Repository layout
+
+```
+report/
+  report.qmd            the full report (Quarto)
+  figures/              timeline, model-fitness, gamma and topic-distance figures
+R/
+  report_helpers.R      tables and charts used by the report
+  project_func.R        helper functions used by the pipeline (e.g. de-duplication)
+analysis/
+  topic_modeling_pipeline.Rmd   full pipeline: preprocessing, LDA, classification, exports
+data/
+  tables/               summary outputs of the model (top terms, representative titles,
+                        topic counts per year, gamma values)
+  articles/             NOT included: article text, see "About the data"
+```
+
+## Render the report
+
+The report only needs the summary tables included in this repository:
+
+```r
+install.packages(c("plotly", "knitr", "rmarkdown", "dplyr", "ggplot2"))
+```
+
+```bash
+quarto render report/report.qmd
+```
+
+## About the data
+
+The article text comes from Nexis Uni and is licensed content, so it is **not redistributed** here.
+To rerun the full pipeline (`analysis/topic_modeling_pipeline.Rmd`), download the articles yourself
+and place the resulting CSV in `data/articles/ALL_articles.csv` with the columns `date`, `title`,
+`content`, `source_name`, `language`, `length` and `processed_text`. The pipeline also needs
+`tm`, `topicmodels`, `ldatuning`, `LDAvis`, `tidytext`, `lubridate`, `tidyr`, `data.table`, `servr`
+and `ggthemes`.
+
+## Authors
+
+Course project for COMP 456 at Macalester College, by Maria Sanchez Linares, Nibia Becerra Santillan
+and Emanuel Deleon Otazu. The original team repository is
+[MariaSanchezLinares/COMP_456](https://github.com/MariaSanchezLinares/COMP_456); this one is a
+cleaned-up version with the same analysis, reorganized for easier reading and reproduction.
