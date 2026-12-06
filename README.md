@@ -29,6 +29,16 @@ modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador*
   human trafficking and the effect of US policy changes.
 - A recurring narrative of **vulnerability** in migrant coverage, and a sharp rise in coverage in 2023.
 
+### A note on the "COVID-19" topic
+
+Topics are groups of words that tend to appear together, not date ranges, and each topic was named after
+its most frequent vocabulary. The migration sub-topic labelled **COVID-19** gathers health-related terms
+(*salud, casos, virus, brote, cuarentena, enfermedad*) and is named after the pandemic because more than
+80% of its articles (86 of 104) are from 2020. It also contains 10 articles from 2017, before COVID-19
+existed. Reading them shows they are about animal health and health alerts, mostly outbreaks of
+foot-and-mouth disease in cattle (with quarantines and culling), plus a rabies case and an alert about
+diseases arriving from Venezuela at the border. They share vocabulary with the topic, not its subject.
+
 ## Repository layout
 
 ```
