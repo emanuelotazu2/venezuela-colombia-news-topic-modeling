@@ -91,8 +91,8 @@ and `ggthemes`.
 
 ## Authors
 
-Capstone project at Macalester College (COMP 456 / Stats 456, Projects in Data Science), presented as a capstone talk on 27 February 2025, by Maria Sanchez Linares, Nibia Becerra Santillan
-and Emanuel Deleon Otazu. Emanuel sourced the corpus for the three periods and wrote the code to extract the text from the
+Capstone project at Macalester College (COMP 456 / Stats 456, Projects in Data Science), by Maria Sanchez Linares, Nibia Becerra Santillan
+and Emanuel Deleon Otazu. Each member presented it individually in a capstone talk; Emanuel's was on 27 February 2025. Emanuel sourced the corpus for the three periods and wrote the code to extract the text from the
 PDFs, with one extraction block per newspaper because their page formats differ. He reviewed the research literature on LDA to guide its application to this case and built the
 initial Python prototypes, which the team then migrated to R; he ported part of that code, and a
 teammate completed the end-to-end R implementation. The original team repository is
