@@ -10,7 +10,9 @@ modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador*
 ## Approach
 
 1. **Corpus:** articles downloaded from Nexis Uni with the keyword "Venezuela" (2017, 2020, 2023),
-   extracted from PDF.
+   extracted from PDF. Two newspapers with different profiles: *El Espectador*, the country's oldest
+   (historically left-leaning), and *El Tiempo*, the most widely read (historically right-leaning);
+   these labels are simplifications.
 2. **Pre-processing:** cleaning, tokenization, Spanish lemmatization and TF-IDF filtering.
 3. **Number of topics:** four model-fitness metrics (`ldatuning`: Griffiths2004, Deveaud2014,
    CaoJuan2009, Arun2010) pointed to **6 topics**.
@@ -27,7 +29,17 @@ modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador*
   and Venezuelan politics.
 - Within migration, eight sub-themes, from COVID-19 and border security to the Darién route,
   human trafficking and the effect of US policy changes.
-- A recurring narrative of **vulnerability** in migrant coverage, and a sharp rise in coverage in 2023.
+- Media priorities follow the political context: topics and their weight shift with the events of each period, with a sharp rise in coverage in 2023.
+- Migration is framed around **vulnerability**, across the Darién crossing, the pandemic and the border.
+- Different areas of society (politics, health, security, the economy) interact within the same stories.
+- Forced displacement has global connections: an unexpected sub-topic is Gaza, which shares the vulnerability framing.
+
+## Limitations
+
+- **Data access:** Nexis Uni limits how many articles can be retrieved and how.
+- **English-oriented tools:** methods built mostly for English were applied to Spanish text, which may affect lemmatization and topic grouping.
+- **Limited time for discourse analysis:** topics were named from top terms and representative articles, without a deeper analysis of framing.
+- **Computational cost:** fitting and comparing models on thousands of articles is expensive, which limited the configurations tried.
 
 ### A note on the "COVID-19" topic
 
@@ -79,9 +91,9 @@ and `ggthemes`.
 
 ## Authors
 
-Course project for COMP 456 at Macalester College, by Maria Sanchez Linares, Nibia Becerra Santillan
+Capstone project at Macalester College (COMP 456 / Stats 456, Projects in Data Science), presented as a capstone talk on 27 February 2025, by Maria Sanchez Linares, Nibia Becerra Santillan
 and Emanuel Deleon Otazu. Emanuel sourced the corpus for the three periods and wrote the code to extract the text from the
-PDFs. He reviewed the research literature on LDA to guide its application to this case and built the
+PDFs, with one extraction block per newspaper because their page formats differ. He reviewed the research literature on LDA to guide its application to this case and built the
 initial Python prototypes, which the team then migrated to R; he ported part of that code, and a
 teammate completed the end-to-end R implementation. The original team repository is
 [MariaSanchezLinares/COMP_456](https://github.com/MariaSanchezLinares/COMP_456); this one is a
