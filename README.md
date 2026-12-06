@@ -70,7 +70,8 @@ and `ggthemes`.
 ## Authors
 
 Course project for COMP 456 at Macalester College, by Maria Sanchez Linares, Nibia Becerra Santillan
-and Emanuel Deleon Otazu. The original team repository is
+and Emanuel Deleon Otazu. Emanuel found ways to obtain the articles for the studied periods, wrote the
+code to extract their text (OCR), and researched and applied how LDA would work in this case. The original team repository is
 [MariaSanchezLinares/COMP_456](https://github.com/MariaSanchezLinares/COMP_456); this one is a
 cleaned-up version with the same analysis, reorganized for easier reading and reproduction.
 
