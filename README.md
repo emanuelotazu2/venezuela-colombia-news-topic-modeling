@@ -73,3 +73,8 @@ Course project for COMP 456 at Macalester College, by Maria Sanchez Linares, Nib
 and Emanuel Deleon Otazu. The original team repository is
 [MariaSanchezLinares/COMP_456](https://github.com/MariaSanchezLinares/COMP_456); this one is a
 cleaned-up version with the same analysis, reorganized for easier reading and reproduction.
+
+## License
+
+Code and text are released under the [MIT License](LICENSE). The licence does not cover the
+original news articles, which belong to their publishers and are not included in this repository.
