@@ -28,13 +28,27 @@
 </head>
 <body>
 
-<header class="hero">
+<header class="masthead">
+  <div class="mast-wrap">
+    <div class="mast-top">
+      <a class="back" href="https://emanuelotazu.com/" data-back>← <span>Volver al portafolio</span></a>
+      <span class="mast-ed">Edición especial · Diciembre de 2026</span>
+    </div>
+    <p class="nameplate" aria-hidden="true">Venezuela en la prensa</p>
+    <div class="mast-ears">
+      <span>Modelado de temas (LDA)</span>
+      <span>El Tiempo · El Espectador</span>
+      <span>2017 · 2020 · 2023</span>
+    </div>
+  </div>
+</header>
+
+<section class="front">
   <div class="wrap">
-    <nav class="topnav" aria-label="Sitio"><a class="back" href="https://emanuelotazu.com/" data-back>← <span>Volver al portafolio</span></a></nav>
-    <p class="kicker">Modelado de temas · El Tiempo y El Espectador · 2017, 2020 y 2023</p>
-    <p class="byline">Por <a href="https://emanuelotazu.com">Emanuel Otazu</a></p>
+    <p class="kicker">Análisis de datos · Medios</p>
     <h1>¿De qué habla la prensa colombiana cuando habla de Venezuela?</h1>
     <p class="dek">Un modelo de temas (LDA) leyó miles de artículos que mencionan a Venezuela y los agrupó por el vocabulario que comparten. Esto es lo que encontró, y cómo cambia de un año al otro.</p>
+    <p class="byline">Por <a href="https://emanuelotazu.com">Emanuel Otazu</a></p>
     <dl class="stats">
       <div><dt>artículos analizados</dt><dd>4.966</dd></div>
       <div><dt>temas en el corpus</dt><dd>6</dd></div>
@@ -43,14 +57,15 @@
     </dl>
     <p class="scroll-hint" aria-hidden="true">Bajá para empezar ↓</p>
   </div>
-</header>
+</section>
 
 <main>
 
 <!-- ============ SCROLLY 1: los seis temas en el tiempo ============ -->
 <section class="scrolly" id="temas-tiempo" aria-labelledby="t1">
   <div class="wrap intro">
-    <h2 id="t1"><span class="num">1</span> Seis temas, tres años</h2>
+    <p class="flag">Sección 1 · Los temas</p>
+    <h2 id="t1">Seis temas, tres años</h2>
   </div>
   <div class="scrolly-grid">
     <figure class="graphic" data-chart="temas">
@@ -125,7 +140,8 @@
 
 <!-- ============ EXPLORADOR ============ -->
 <section class="explorer wrap" id="explorador" aria-labelledby="t2">
-  <h2 id="t2"><span class="num">2</span> Explorá cada tema</h2>
+  <p class="flag">Sección 2 · Explorador</p>
+    <h2 id="t2">Explorá cada tema</h2>
   <p class="lede">Elegí un tema para ver sus palabras más probables, cuánto pesa cada año y los titulares que el modelo considera más típicos.</p>
   <div class="seg" role="tablist" aria-label="Nivel">
     <button role="tab" aria-selected="true" data-grupo="temas">6 temas</button>
@@ -138,7 +154,8 @@
 <!-- ============ SCROLLY 2: migración ============ -->
 <section class="scrolly" id="migracion" aria-labelledby="t3">
   <div class="wrap intro">
-    <h2 id="t3"><span class="num">3</span> Adentro de la migración</h2>
+    <p class="flag">Sección 3 · Migración</p>
+    <h2 id="t3">Adentro de la migración</h2>
     <p class="lede">Tomamos los 735 artículos del tema Migración y les aplicamos el mismo método. Aparecen ocho subtemas.</p>
   </div>
   <div class="scrolly-grid">
@@ -205,7 +222,8 @@
 
 <!-- ============ QUÉ SIGNIFICA ============ -->
 <section class="wrap takeaways" aria-labelledby="t4">
-  <h2 id="t4"><span class="num">4</span> Qué significa</h2>
+  <p class="flag">Sección 4 · Editorial</p>
+    <h2 id="t4">Qué significa</h2>
   <ol>
     <li>
       <h3>La agenda sigue a los hechos</h3>
@@ -228,7 +246,8 @@
 
 <!-- ============ MÉTODO ============ -->
 <section class="wrap method" aria-labelledby="t5">
-  <h2 id="t5"><span class="num">5</span> Cómo se hizo</h2>
+  <p class="flag">Sección 5 · Nota metodológica</p>
+    <h2 id="t5">Cómo se hizo</h2>
   <ol class="pipeline">
     <li><strong>Corpus.</strong> Artículos de <em>El Tiempo</em> (el diario más leído, asociado históricamente a la derecha) y <em>El Espectador</em> (el más antiguo, asociado históricamente a la izquierda; son etiquetas simplificadas) que contienen la palabra "Venezuela", descargados de Nexis Uni para 2017, 2020 y 2023 y extraídos de PDF. Quitando duplicados por título, el modelo trabaja con 4.966 artículos.</li>
     <li><strong>Limpieza.</strong> Tokenización, lematización en español, eliminación de palabras vacías y filtro TF-IDF.</li>
