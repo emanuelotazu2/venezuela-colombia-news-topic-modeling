@@ -12,15 +12,12 @@
     let lang = q && HOME[q] ? q : null;
     try { if (lang) sessionStorage.setItem("desde", lang); else lang = sessionStorage.getItem("desde"); } catch (e) { /* storage blocked */ }
     if (!HOME[lang]) lang = "es";
-    let fromPortfolio = false;
-    try { fromPortfolio = /^(www\.)?emanuelotazu\.com$/.test(new URL(document.referrer).hostname); } catch (e) { /* no referrer */ }
+    const todos = new URLSearchParams(location.search).get("pag") === "todos";
+    const dest = HOME[lang] + (todos ? "archive.html" : "") + "#venezuela-colombia";
     document.querySelectorAll("[data-back]").forEach((a) => {
-      a.href = HOME[lang];
+      a.href = dest;
       const s = a.querySelector("span");
       if (s) s.textContent = LABEL[lang];
-      a.addEventListener("click", (e) => {
-        if (fromPortfolio && history.length > 1) { e.preventDefault(); history.back(); }
-      });
     });
   })();
 
