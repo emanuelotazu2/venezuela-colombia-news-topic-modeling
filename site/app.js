@@ -2,6 +2,28 @@
    Data: window.DATOS from data.js (built by R/build_site_data.R). Plain JS + SVG, no libraries. */
 (function () {
   "use strict";
+  /* ---------- back to the portfolio ----------
+     The portfolio links here with ?desde=es|pt|en; the button returns to that language's home,
+     or straight back to the exact portfolio page when the visitor came from it. */
+  (function backLinks() {
+    const HOME = { es: "https://emanuelotazu.com/", pt: "https://emanuelotazu.com/pt/", en: "https://emanuelotazu.com/en/" };
+    const LABEL = { es: "Volver al portafolio", pt: "Voltar ao portfólio", en: "Back to portfolio" };
+    const q = new URLSearchParams(location.search).get("desde");
+    let lang = q && HOME[q] ? q : null;
+    try { if (lang) sessionStorage.setItem("desde", lang); else lang = sessionStorage.getItem("desde"); } catch (e) { /* storage blocked */ }
+    if (!HOME[lang]) lang = "es";
+    let fromPortfolio = false;
+    try { fromPortfolio = /^(www\.)?emanuelotazu\.com$/.test(new URL(document.referrer).hostname); } catch (e) { /* no referrer */ }
+    document.querySelectorAll("[data-back]").forEach((a) => {
+      a.href = HOME[lang];
+      const s = a.querySelector("span");
+      if (s) s.textContent = LABEL[lang];
+      a.addEventListener("click", (e) => {
+        if (fromPortfolio && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+    });
+  })();
+
   const D = window.DATOS;
   if (!D) return;
   const NS = "http://www.w3.org/2000/svg";
