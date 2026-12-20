@@ -9,3 +9,5 @@ data/tables/classified_*.csv
 data/tables/migration_articles.csv
 report/report_files/
 report/*.html
+
+.wrangler/

@@ -2,10 +2,12 @@
 
 What do Colombian newspapers talk about when they write about Venezuela, and how do those themes
 change with major political events? This project applies **Latent Dirichlet Allocation (LDA)** topic
-modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador* published in 2017,
+modeling, in Spanish, to **5,061 articles** (4,966 after removing duplicate titles) from *El Tiempo* and *El Espectador* published in 2017,
 2020 and 2023, and then zooms into the *migration* topic to find its sub-themes.
 
-**Read the report:** `report/report.qmd` (render it with Quarto, see below).
+**Read the interactive report (in Spanish):** <https://venezuela-colombia.emanuelotazu.com>
+
+The original written report is `report/report.qmd` (render it with Quarto, see below).
 
 ## Approach
 
@@ -16,8 +18,9 @@ modeling, in Spanish, to **5,061 articles** from *El Tiempo* and *El Espectador*
 2. **Pre-processing:** cleaning, tokenization, Spanish lemmatization and TF-IDF filtering.
 3. **Number of topics:** four model-fitness metrics (`ldatuning`: Griffiths2004, Deveaud2014,
    CaoJuan2009, Arun2010) pointed to **6 topics**.
-4. **LDA model:** each article is assigned to the topic with the highest gamma value; ambiguous
-   articles (below the average threshold) are excluded.
+4. **LDA model:** each article is assigned to the topic with the highest gamma value. The pipeline also
+   excludes articles whose highest gamma is below the mean gamma of that topic, but in practice none is:
+   the lowest highest-gamma is 0.248 and the highest threshold is 0.224, so all 4,966 articles are classified.
 5. **Interpretation:** topics were named by reading the most representative articles and top terms,
    with feedback from the course instructor.
 6. **Over time and a second level:** topic prevalence per year, and the same method applied again to
@@ -54,11 +57,16 @@ diseases arriving from Venezuela at the border. They share vocabulary with the t
 ## Repository layout
 
 ```
+site/                   the interactive report: what Cloudflare publishes (index.html, styles.css, app.js,
+                        data.js built from data/tables/, og.png, _headers, robots.txt, sitemap.xml)
+wrangler.jsonc          Cloudflare settings: publish site/ as static files
+tools/og.html           source of the link-preview image site/og.png
 report/
   report.qmd            the full report (Quarto)
   figures/              timeline, model-fitness, gamma and topic-distance figures
 R/
   report_helpers.R      tables and charts used by the report
+  build_site_data.R     builds site/data.js from data/tables/
   project_func.R        helper functions used by the pipeline (e.g. de-duplication)
 analysis/
   topic_modeling_pipeline.Rmd   full pipeline: preprocessing, LDA, classification, exports
@@ -68,7 +76,22 @@ data/
   articles/             NOT included: article text, see "About the data"
 ```
 
-## Render the report
+## Build and publish the interactive report
+
+Cloudflare is connected to this repository: **every push to `main` publishes the `site/` folder** at
+<https://venezuela-colombia.emanuelotazu.com>. Cloudflare does not run R: the data file is built locally and
+committed. The page uses no external libraries or fonts.
+
+```bash
+Rscript R/build_site_data.R   # rebuilds site/data.js (needs dplyr and jsonlite)
+python3 -m http.server 8000 --directory site   # preview at http://localhost:8000
+```
+
+On Cloudflare it is a Worker with static assets (`wrangler.jsonc`, project `venezuela-colombia-report`) connected
+to this repository: branch `main`, no build command, deploy command `npx wrangler deploy`. The custom domain is set in
+the Worker's settings (Domains & Routes).
+
+## Render the original report
 
 The report only needs the summary tables included in this repository:
 
