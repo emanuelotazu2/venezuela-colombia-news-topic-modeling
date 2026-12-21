@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,6 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://venezuela-colombia.emanuelotazu.com/">
 <meta name="author" content="Emanuel Otazu">
@@ -20,7 +22,9 @@
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){try{var q=new URLSearchParams(location.search).get("desde"),l=(q==="es"||q==="pt"||q==="en")?q:sessionStorage.getItem("desde");if(l==="pt"||l==="en"){var h=document.documentElement;h.lang=l;h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},2500)}}catch(e){}})();</script>
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" href="i18n/es.json" as="fetch" crossorigin>
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
 <!-- Cloudflare Web Analytics (cookie-free); the token is public by design -->
@@ -31,45 +35,48 @@
 <header class="masthead">
   <div class="mast-wrap">
     <div class="mast-top">
-      <a class="back" href="https://emanuelotazu.com/#venezuela-colombia" data-back>← <span>Volver al portafolio</span></a>
-      <span class="mast-ed">Edición especial · Diciembre de 2026</span>
+      <a class="back" href="https://emanuelotazu.com/#venezuela-colombia" data-back><span class="arr" aria-hidden="true">←</span> <span>Volver al portafolio</span></a>
+      <div class="mast-right">
+        <span class="mast-ed" data-i18n="mast_ed">Edición especial · Diciembre de 2026</span>
+        <div class="lang-switch" role="group" aria-label="Idioma"><button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="pt" lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
+      </div>
     </div>
-    <p class="nameplate" aria-hidden="true">Venezuela en la prensa</p>
+    <p class="nameplate" aria-hidden="true" data-i18n="nameplate">Venezuela en la prensa</p>
     <div class="mast-ears">
-      <span>Modelado de temas (LDA)</span>
+      <span data-i18n="ear_lda">Modelado de temas (LDA)</span>
       <span>El Tiempo · El Espectador</span>
       <span>2017 · 2020 · 2023</span>
     </div>
   </div>
 </header>
 
-<nav class="toc" id="indice" aria-label="Índice del reporte">
-  <p class="toc-title">Índice</p>
+<nav class="toc" id="indice" aria-label="Índice del reporte" data-i18n-attr="aria-label:a_toc">
+  <p class="toc-title" data-i18n="toc_title">Índice</p>
   <ol>
-    <li><a href="#temas-tiempo"><span>1</span> Los temas</a></li>
-    <li><a href="#mes-a-mes"><span>2</span> Mes a mes</a></li>
-    <li><a href="#migracion"><span>3</span> Migración</a></li>
-    <li><a href="#editorial"><span>4</span> Editorial</a></li>
-    <li><a href="#explorador"><span>5</span> Explorador</a></li>
-    <li><a href="#metodo"><span>6</span> Nota metodológica</a></li>
+    <li><a href="#temas-tiempo"><span>1</span> <b data-i18n="toc_1">Los temas</b></a></li>
+    <li><a href="#mes-a-mes"><span>2</span> <b data-i18n="toc_2">Mes a mes</b></a></li>
+    <li><a href="#migracion"><span>3</span> <b data-i18n="toc_3">Migración</b></a></li>
+    <li><a href="#editorial"><span>4</span> <b data-i18n="toc_4">Editorial</b></a></li>
+    <li><a href="#explorador"><span>5</span> <b data-i18n="toc_5">Explorador</b></a></li>
+    <li><a href="#metodo"><span>6</span> <b data-i18n="toc_6">Nota metodológica</b></a></li>
   </ol>
 </nav>
 <div class="toc-progress" aria-hidden="true"><span></span></div>
-<button class="toc-toggle" type="button" aria-expanded="false" aria-controls="indice">Índice</button>
+<button class="toc-toggle" type="button" aria-expanded="false" aria-controls="indice" data-i18n="toc_btn">Índice</button>
 
 <section class="front">
   <div class="wrap">
-    <p class="kicker">Análisis de datos · Medios</p>
-    <h1>¿De qué habla la prensa colombiana cuando habla de Venezuela?</h1>
-    <p class="dek">Un modelo de temas (LDA) leyó miles de artículos que mencionan a Venezuela y los agrupó por el vocabulario que comparten. Esto es lo que encontró, y cómo cambia de un año al otro.</p>
-    <p class="byline">Por <a href="https://emanuelotazu.com">Emanuel Otazu</a></p>
+    <p class="kicker" data-i18n="k001">Análisis de datos · Medios</p>
+    <h1 data-i18n="k002">¿De qué habla la prensa colombiana cuando habla de Venezuela?</h1>
+    <p class="dek" data-i18n="k003">Un modelo de temas (LDA) leyó miles de artículos que mencionan a Venezuela y los agrupó por el vocabulario que comparten. Esto es lo que encontró, y cómo cambia de un año al otro.</p>
+    <p class="byline" data-i18n="k004">Por <a href="https://emanuelotazu.com">Emanuel Otazu</a></p>
     <dl class="stats">
-      <div><dt>artículos analizados</dt><dd>4.966</dd></div>
-      <div><dt>temas en el corpus</dt><dd>6</dd></div>
-      <div><dt>subtemas dentro de migración</dt><dd>8</dd></div>
-      <div><dt>más cobertura en 2023 que en 2017</dt><dd>×5</dd></div>
+      <div><dt data-i18n="k005">artículos analizados</dt><dd data-i18n="n_total">4.966</dd></div>
+      <div><dt data-i18n="k006">temas en el corpus</dt><dd>6</dd></div>
+      <div><dt data-i18n="k007">subtemas dentro de migración</dt><dd>8</dd></div>
+      <div><dt data-i18n="k008">más cobertura en 2023 que en 2017</dt><dd>×5</dd></div>
     </dl>
-    <p class="scroll-hint" aria-hidden="true">Bajá para empezar ↓</p>
+    <p class="scroll-hint" aria-hidden="true" data-i18n="k009">Bajá para empezar ↓</p>
   </div>
 </section>
 
@@ -78,74 +85,74 @@
 <!-- ============ SCROLLY 1: los seis temas en el tiempo ============ -->
 <section class="scrolly" id="temas-tiempo" aria-labelledby="t1">
   <div class="wrap intro">
-    <p class="flag">Sección 1 · Los temas</p>
-    <h2 id="t1">Seis temas, tres años</h2>
+    <p class="flag" data-i18n="k010">Sección 1 · Los temas</p>
+    <h2 id="t1" data-i18n="k011">Seis temas, tres años</h2>
   </div>
   <div class="scrolly-grid">
     <figure class="graphic" data-chart="temas">
       <div class="legend" aria-hidden="true"></div>
-      <div class="chart" role="img" aria-label="Artículos por año y por tema. Los números exactos están en la tabla de datos al final."></div>
+      <div class="chart" role="img" aria-label="Artículos por año y por tema. Los números exactos están en la tabla de datos al final." data-i18n-attr="aria-label:a_chart1"></div>
     </figure>
     <div class="steps">
       <div class="step" data-mode="total">
         <div class="card">
-          <p class="big">631 → 1.165 → 3.170</p>
-          <p>Son los artículos que mencionan a Venezuela en <em>El Tiempo</em> y <em>El Espectador</em> en 2017, 2020 y 2023. En 2023 hay 5 veces más que en 2017.</p>
-          <p class="note">Parte de ese salto puede deberse a cuántos artículos indexa Nexis Uni, la base de donde salen. Por eso, de acá en adelante, la comparación importante es la proporción de cada tema dentro de su año.</p>
+          <p class="big" data-i18n="k012">631 → 1.165 → 3.170</p>
+          <p data-i18n="k013">Son los artículos que mencionan a Venezuela en <em>El Tiempo</em> y <em>El Espectador</em> en 2017, 2020 y 2023. En 2023 hay 5 veces más que en 2017.</p>
+          <p class="note" data-i18n="k014">Parte de ese salto puede deberse a cuántos artículos indexa Nexis Uni, la base de donde salen. Por eso, de acá en adelante, la comparación importante es la proporción de cada tema dentro de su año.</p>
         </div>
       </div>
       <div class="step" data-mode="count">
         <div class="card">
-          <p>El modelo separó los artículos en <strong>seis temas</strong>. No sabe de política ni de fútbol: solo ve qué palabras tienden a aparecer juntas. El nombre de cada tema lo pusimos después, leyendo sus palabras y sus artículos más representativos.</p>
-          <p>Cada artículo quedó en el tema con mayor probabilidad.</p>
+          <p data-i18n="k015">El modelo separó los artículos en <strong>seis temas</strong>. No sabe de política ni de fútbol: solo ve qué palabras tienden a aparecer juntas. El nombre de cada tema lo pusimos después, leyendo sus palabras y sus artículos más representativos.</p>
+          <p data-i18n="k016">Cada artículo quedó en el tema con mayor probabilidad.</p>
         </div>
       </div>
       <div class="step" data-mode="share">
         <div class="card">
-          <p>Llevadas al 100 %, las barras muestran que <strong>la mezcla cambia mucho</strong> de un año a otro, aunque los seis temas están siempre presentes.</p>
-          <p>Pasá el dedo o el mouse por cada bloque para ver los números.</p>
+          <p data-i18n="k017">Llevadas al 100 %, las barras muestran que <strong>la mezcla cambia mucho</strong> de un año a otro, aunque los seis temas están siempre presentes.</p>
+          <p data-i18n="k018">Pasá el dedo o el mouse por cada bloque para ver los números.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="futbol">
         <div class="card">
-          <h3 class="t-futbol">Fútbol</h3>
-          <p>En 2017, uno de cada tres artículos era de fútbol: <strong>206 de 631 (32,6 %)</strong>. Sus palabras clave (<em>selección, equipo, partido, brasil, argentina</em>) muestran que Venezuela aparece en notas deportivas, no en la relación entre los países.</p>
-          <p>En 2020 baja a 10,1 % y en 2023 vuelve a 17,8 %.</p>
+          <h3 class="t-futbol" data-i18n="k019">Fútbol</h3>
+          <p data-i18n="k020">En 2017, uno de cada tres artículos era de fútbol: <strong>206 de 631 (32,6 %)</strong>. Sus palabras clave (<em>selección, equipo, partido, brasil, argentina</em>) muestran que Venezuela aparece en notas deportivas, no en la relación entre los países.</p>
+          <p data-i18n="k021">En 2020 baja a 10,1 % y en 2023 vuelve a 17,8 %.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="migracion">
         <div class="card">
-          <h3 class="t-migracion">Migración</h3>
-          <p>Pasa de <strong>5,7 % en 2017 a 20,9 % en 2020</strong>: de 36 a 244 artículos. Es el año de la pandemia: los titulares más típicos hablan de migrantes sin protección ante el coronavirus en la frontera.</p>
-          <p>En 2023 su proporción baja a 14,4 %, pero los artículos casi se duplican: <strong>455</strong>. La sección 3 mira adentro de este tema.</p>
+          <h3 class="t-migracion" data-i18n="k022">Migración</h3>
+          <p data-i18n="k023">Pasa de <strong>5,7 % en 2017 a 20,9 % en 2020</strong>: de 36 a 244 artículos. Es el año de la pandemia: los titulares más típicos hablan de migrantes sin protección ante el coronavirus en la frontera.</p>
+          <p data-i18n="k024">En 2023 su proporción baja a 14,4 %, pero los artículos casi se duplican: <strong>455</strong>. La sección 3 mira adentro de este tema.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="guerrilla">
         <div class="card">
-          <h3 class="t-guerrilla">Guerrilla</h3>
-          <p>Es el tema que más crece: <strong>6,7 % → 15,8 % → 20,9 %</strong> (de 42 a 662 artículos).</p>
-          <p>Sus palabras clave son <em>eln, fiscalía, paz, farc, policía, justicia</em>. Mezcla conflicto armado y procesos judiciales: varios de sus artículos más representativos son sobre el caso de Álvaro Uribe.</p>
+          <h3 class="t-guerrilla" data-i18n="k025">Guerrilla</h3>
+          <p data-i18n="k026">Es el tema que más crece: <strong>6,7 % → 15,8 % → 20,9 %</strong> (de 42 a 662 artículos).</p>
+          <p data-i18n="k027">Sus palabras clave son <em>eln, fiscalía, paz, farc, policía, justicia</em>. Mezcla conflicto armado y procesos judiciales: varios de sus artículos más representativos son sobre el caso de Álvaro Uribe.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="politica">
         <div class="card">
-          <h3 class="t-politica">Política venezolana</h3>
-          <p>Lo que pasa dentro de Venezuela pierde peso: <strong>16,0 % → 15,7 % → 7,6 %</strong>. En números absolutos sube (101, 183, 242), pero crece mucho menos que el resto.</p>
-          <p>Sus artículos más representativos tratan de Maduro y del caso de Álex Saab.</p>
+          <h3 class="t-politica" data-i18n="k028">Política venezolana</h3>
+          <p data-i18n="k029">Lo que pasa dentro de Venezuela pierde peso: <strong>16,0 % → 15,7 % → 7,6 %</strong>. En números absolutos sube (101, 183, 242), pero crece mucho menos que el resto.</p>
+          <p data-i18n="k030">Sus artículos más representativos tratan de Maduro y del caso de Álex Saab.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="diplomacia">
         <div class="card">
-          <h3 class="t-diplomacia">Diplomacia Colombia–Venezuela</h3>
-          <p>El tema más estable y el más grande en 2020 y 2023: <strong>22,5 % → 25,4 % → 24,9 %</strong>.</p>
-          <p>Palabras clave: <em>presidente, petro, gobierno, maduro, oposición, elecciones</em>. Sus cinco artículos más representativos son de 2023; varios giran alrededor de la cumbre sobre Venezuela que Gustavo Petro organizó en Bogotá.</p>
+          <h3 class="t-diplomacia" data-i18n="k031">Diplomacia Colombia–Venezuela</h3>
+          <p data-i18n="k032">El tema más estable y el más grande en 2020 y 2023: <strong>22,5 % → 25,4 % → 24,9 %</strong>.</p>
+          <p data-i18n="k033">Palabras clave: <em>presidente, petro, gobierno, maduro, oposición, elecciones</em>. Sus cinco artículos más representativos son de 2023; varios giran alrededor de la cumbre sobre Venezuela que Gustavo Petro organizó en Bogotá.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="ambiente">
         <div class="card">
-          <h3 class="t-ambiente">Degradación ambiental</h3>
-          <p>Se mantiene entre 12 % y 17 %: <strong>16,5 % → 12,0 % → 14,4 %</strong>.</p>
-          <p>Su vocabulario es general (<em>países, región, millones, mundo</em>). Los artículos más representativos tratan sobre la Amazonía, el carbono y la transición energética en la región, que incluye a Venezuela.</p>
+          <h3 class="t-ambiente" data-i18n="k034">Degradación ambiental</h3>
+          <p data-i18n="k035">Se mantiene entre 12 % y 17 %: <strong>16,5 % → 12,0 % → 14,4 %</strong>.</p>
+          <p data-i18n="k036">Su vocabulario es general (<em>países, región, millones, mundo</em>). Los artículos más representativos tratan sobre la Amazonía, el carbono y la transición energética en la región, que incluye a Venezuela.</p>
         </div>
       </div>
     </div>
@@ -154,17 +161,17 @@
 
 <!-- ============ MES A MES ============ -->
 <section class="wrap months" id="mes-a-mes" aria-labelledby="t1b">
-  <p class="flag">Sección 2 · Mes a mes</p>
-  <h2 id="t1b">Los picos tienen fecha</h2>
-  <p class="lede">Cada barra es un mes. Los temas no crecen de forma pareja: se disparan cuando pasa algo concreto.</p>
-  <div class="chips month-chips" role="group" aria-label="Tema del gráfico mensual"></div>
+  <p class="flag" data-i18n="k037">Sección 2 · Mes a mes</p>
+  <h2 id="t1b" data-i18n="k038">Los picos tienen fecha</h2>
+  <p class="lede" data-i18n="k039">Cada barra es un mes. Los temas no crecen de forma pareja: se disparan cuando pasa algo concreto.</p>
+  <div class="chips month-chips" role="group" aria-label="Tema del gráfico mensual" data-i18n-attr="aria-label:a_mchips"></div>
   <figure class="month-fig">
-    <div class="chart month-chart" role="img" aria-label="Artículos por mes, de enero de 2017 a diciembre de 2023, con los seis picos más marcados numerados."></div>
-    <figcaption class="note">Artículos por mes de publicación. Solo hay datos de 2017, 2020 y 2023; entre esos años no se recolectaron artículos.</figcaption>
+    <div class="chart month-chart" role="img" aria-label="Artículos por mes, de enero de 2017 a diciembre de 2023, con los cinco picos más marcados numerados." data-i18n-attr="aria-label:a_month"></div>
+    <figcaption class="note" data-i18n="month_cap">Artículos por mes de publicación. Solo hay datos de 2017, 2020 y 2023; entre esos años no se recolectaron artículos.</figcaption>
   </figure>
   <ol class="peaks"></ol>
   <details class="datatables">
-    <summary>Ver los datos por mes</summary>
+    <summary data-i18n="k040">Ver los datos por mes</summary>
     <div class="tables month-table"></div>
   </details>
 </section>
@@ -172,66 +179,66 @@
 <!-- ============ SCROLLY 2: migración ============ -->
 <section class="scrolly" id="migracion" aria-labelledby="t3">
   <div class="wrap intro">
-    <p class="flag">Sección 3 · Migración</p>
-    <h2 id="t3">Adentro de la migración</h2>
-    <p class="lede">Tomamos los 735 artículos del tema Migración y les aplicamos el mismo método. Aparecen ocho subtemas.</p>
+    <p class="flag" data-i18n="k041">Sección 3 · Migración</p>
+    <h2 id="t3" data-i18n="k042">Adentro de la migración</h2>
+    <p class="lede" data-i18n="k043">Tomamos los 735 artículos del tema Migración y les aplicamos el mismo método. Aparecen ocho subtemas.</p>
   </div>
   <div class="scrolly-grid">
     <figure class="graphic" data-chart="subtemas">
       <div class="legend" aria-hidden="true"></div>
-      <div class="chart" role="img" aria-label="Artículos de migración por año y por subtema. Los números exactos están en la tabla de datos al final."></div>
+      <div class="chart" role="img" aria-label="Artículos de migración por año y por subtema. Los números exactos están en la tabla de datos al final." data-i18n-attr="aria-label:a_chart2"></div>
     </figure>
     <div class="steps">
       <div class="step" data-mode="total">
         <div class="card">
-          <p class="big">36 → 244 → 455</p>
-          <p>Son los artículos de migración en 2017, 2020 y 2023. En 2017 son tan pocos que cada uno pesa casi tres puntos porcentuales: conviene leer ese año con cuidado.</p>
+          <p class="big" data-i18n="k044">36 → 244 → 455</p>
+          <p data-i18n="k045">Son los artículos de migración en 2017, 2020 y 2023. En 2017 son tan pocos que cada uno pesa casi tres puntos porcentuales: conviene leer ese año con cuidado.</p>
         </div>
       </div>
       <div class="step" data-mode="share">
         <div class="card">
-          <p>La forma de contar la migración <strong>cambia de un período a otro</strong>. En 2017 se reparte entre la crisis general, la salud y la frontera; en 2020 domina la pandemia; en 2023, la ruta hacia Estados Unidos.</p>
+          <p data-i18n="k046">La forma de contar la migración <strong>cambia de un período a otro</strong>. En 2017 se reparte entre la crisis general, la salud y la frontera; en 2020 domina la pandemia; en 2023, la ruta hacia Estados Unidos.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="covid">
         <div class="card">
-          <h3 class="s-covid">COVID-19</h3>
-          <p>En 2020, <strong>86 de 244 artículos (35,2 %)</strong>: migrantes sin protección, cuarentenas, cierres de frontera. En 2023 queda en 8 (1,8 %).</p>
-          <p class="note">¿Por qué hay 10 artículos de 2017, antes de la pandemia? Porque el tema agrupa vocabulario de salud. Leyéndolos, tratan de fiebre aftosa en el ganado, un caso de rabia y alertas sanitarias en la frontera.</p>
+          <h3 class="s-covid" data-i18n="k047">COVID-19</h3>
+          <p data-i18n="k048">En 2020, <strong>86 de 244 artículos (35,2 %)</strong>: migrantes sin protección, cuarentenas, cierres de frontera. En 2023 queda en 8 (1,8 %).</p>
+          <p class="note" data-i18n="k049">¿Por qué hay 10 artículos de 2017, antes de la pandemia? Porque el tema agrupa vocabulario de salud. Leyéndolos, tratan de fiebre aftosa en el ganado, un caso de rabia y alertas sanitarias en la frontera.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="crisis">
         <div class="card">
-          <h3 class="s-crisis">Crisis migratoria venezolana</h3>
-          <p>El encuadre general (cuántos llegan, qué significa para Colombia, regularización) pierde peso: <strong>27,8 % → 27,0 % → 17,6 %</strong>.</p>
-          <p>Su lugar lo ocupan historias más específicas: rutas, políticas y riesgos concretos.</p>
+          <h3 class="s-crisis" data-i18n="k050">Crisis migratoria venezolana</h3>
+          <p data-i18n="k051">El encuadre general (cuántos llegan, qué significa para Colombia, regularización) pierde peso: <strong>27,8 % → 27,0 % → 17,6 %</strong>.</p>
+          <p data-i18n="k052">Su lugar lo ocupan historias más específicas: rutas, políticas y riesgos concretos.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="eeuu">
         <div class="card">
-          <h3 class="s-eeuu">Migrantes venezolanos y EE. UU.</h3>
-          <p>El cambio más grande: <strong>1 → 6 → 120 artículos</strong>. En 2023 es el subtema principal, con el 26,4 % de la migración.</p>
-          <p>Lo explica el fin del Título 42 en mayo de 2023 y los centros que Estados Unidos abrió en Colombia para tramitar casos migratorios: Colombia pasa a verse como país de tránsito.</p>
+          <h3 class="s-eeuu" data-i18n="k053">Migrantes venezolanos y EE. UU.</h3>
+          <p data-i18n="k054">El cambio más grande: <strong>1 → 6 → 120 artículos</strong>. En 2023 es el subtema principal, con el 26,4 % de la migración.</p>
+          <p data-i18n="k055">Lo explica el fin del Título 42 en mayo de 2023 y los centros que Estados Unidos abrió en Colombia para tramitar casos migratorios: Colombia pasa a verse como país de tránsito.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="darien">
         <div class="card">
-          <h3 class="s-darien">Ruta del Darién</h3>
-          <p>No existe en 2017, aparece en 2020 (9 artículos, 3,7 %) y llega a <strong>46 en 2023 (10,1 %)</strong>.</p>
-          <p>Los titulares más típicos hablan del cruce de la selva como negocio: coyotes, mafias y pueblos que viven de los migrantes.</p>
+          <h3 class="s-darien" data-i18n="k056">Ruta del Darién</h3>
+          <p data-i18n="k057">No existe en 2017, aparece en 2020 (9 artículos, 3,7 %) y llega a <strong>46 en 2023 (10,1 %)</strong>.</p>
+          <p data-i18n="k058">Los titulares más típicos hablan del cruce de la selva como negocio: coyotes, mafias y pueblos que viven de los migrantes.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="trata">
         <div class="card">
-          <h3 class="s-trata">Trata de migrantes</h3>
-          <p>De <strong>4 a 23 a 74 artículos</strong>; en 2023, 16,3 % de la migración. Palabras clave: <em>mujeres, derechos, violencia, niños</em>. Las víctimas que aparecen son sobre todo mujeres.</p>
+          <h3 class="s-trata" data-i18n="k059">Trata de migrantes</h3>
+          <p data-i18n="k060">De <strong>4 a 23 a 74 artículos</strong>; en 2023, 16,3 % de la migración. Palabras clave: <em>mujeres, derechos, violencia, niños</em>. Las víctimas que aparecen son sobre todo mujeres.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="gaza">
         <div class="card">
-          <h3 class="s-gaza">Gaza</h3>
-          <p>El hallazgo inesperado: <strong>26 artículos en 2023</strong> quedaron dentro de migración, con titulares sobre la guerra entre Israel y Hamás.</p>
-          <p>No mencionan a migrantes venezolanos. Comparten con ellos el vocabulario del desplazamiento forzado y la vulnerabilidad, y por eso el modelo los junta.</p>
+          <h3 class="s-gaza" data-i18n="k061">Gaza</h3>
+          <p data-i18n="k062">El hallazgo inesperado: <strong>26 artículos en 2023</strong> quedaron dentro de migración, con titulares sobre la guerra entre Israel y Hamás.</p>
+          <p data-i18n="k063">No mencionan a migrantes venezolanos. Comparten con ellos el vocabulario del desplazamiento forzado y la vulnerabilidad, y por eso el modelo los junta.</p>
         </div>
       </div>
     </div>
@@ -240,87 +247,87 @@
 
 <!-- ============ QUÉ SIGNIFICA ============ -->
 <section class="wrap takeaways" id="editorial" aria-labelledby="t4">
-  <p class="flag">Sección 4 · Editorial</p>
-    <h2 id="t4">Qué significa</h2>
+  <p class="flag" data-i18n="k064">Sección 4 · Editorial</p>
+  <h2 id="t4" data-i18n="k065">Qué significa</h2>
   <ol>
     <li>
-      <h3>La agenda sigue a los hechos</h3>
-      <p>Migración salta en 2020 con la pandemia; en 2023 crecen la ruta del Darién y el cambio de política migratoria de Estados Unidos. La prensa no habla de Venezuela siempre de la misma forma: cada período tiene su propio tema.</p>
+      <h3 data-i18n="k066">La agenda sigue a los hechos</h3>
+      <p data-i18n="k067">Migración salta en 2020 con la pandemia; en 2023 crecen la ruta del Darién y el cambio de política migratoria de Estados Unidos. La prensa no habla de Venezuela siempre de la misma forma: cada período tiene su propio tema.</p>
     </li>
     <li>
-      <h3>Venezuela, cada vez más como asunto colombiano</h3>
-      <p>La política interna venezolana cae de 16,0 % a 7,6 %, mientras guerrilla y justicia suben de 6,7 % a 20,9 % y la diplomacia de Bogotá se mantiene cerca del 25 %. Una lectura posible: Venezuela aparece menos como noticia propia y más como parte de la agenda colombiana.</p>
+      <h3 data-i18n="k068">Venezuela, cada vez más como asunto colombiano</h3>
+      <p data-i18n="k069">La política interna venezolana cae de 16,0 % a 7,6 %, mientras guerrilla y justicia suben de 6,7 % a 20,9 % y la diplomacia de Bogotá se mantiene cerca del 25 %. Una lectura posible: Venezuela aparece menos como noticia propia y más como parte de la agenda colombiana.</p>
     </li>
     <li>
-      <h3>La migración se cuenta desde la vulnerabilidad</h3>
-      <p>Pandemia, selva, trata, muertes en la frontera: casi todos los subtemas comparten un encuadre de riesgo. Por eso un tema sobre Gaza termina junto a los migrantes venezolanos.</p>
+      <h3 data-i18n="k070">La migración se cuenta desde la vulnerabilidad</h3>
+      <p data-i18n="k071">Pandemia, selva, trata, muertes en la frontera: casi todos los subtemas comparten un encuadre de riesgo. Por eso un tema sobre Gaza termina junto a los migrantes venezolanos.</p>
     </li>
     <li>
-      <h3>Los temas son vocabulario, no etiquetas</h3>
-      <p>El modelo agrupa palabras, no asuntos. Por eso hay artículos de 2017 en COVID-19, notas sobre calidad del aire en "Salud" y fichajes en "Fútbol". Leer los artículos es tan importante como el modelo.</p>
+      <h3 data-i18n="k072">Los temas son vocabulario, no etiquetas</h3>
+      <p data-i18n="k073">El modelo agrupa palabras, no asuntos. Por eso hay artículos de 2017 en COVID-19, notas sobre calidad del aire en "Salud" y fichajes en "Fútbol". Leer los artículos es tan importante como el modelo.</p>
     </li>
   </ol>
 </section>
 
 <!-- ============ EXPLORADOR ============ -->
 <section class="explorer wrap" id="explorador" aria-labelledby="t2">
-  <p class="flag">Sección 5 · Explorador</p>
-    <h2 id="t2">Explorá cada tema</h2>
-  <p class="lede">Elegí un tema para ver sus palabras más probables, cuánto pesa cada año y los titulares que el modelo considera más típicos, en total o año por año.</p>
-  <div class="seg" role="tablist" aria-label="Nivel">
-    <button role="tab" aria-selected="true" data-grupo="temas">6 temas</button>
-    <button role="tab" aria-selected="false" data-grupo="subtemas">8 subtemas de migración</button>
+  <p class="flag" data-i18n="k074">Sección 5 · Explorador</p>
+  <h2 id="t2" data-i18n="k075">Explorá cada tema</h2>
+  <p class="lede" data-i18n="k076">Elegí un tema para ver sus palabras más probables, cuánto pesa cada año y los titulares que el modelo considera más típicos, en total o año por año.</p>
+  <div class="seg" role="tablist" aria-label="Nivel" data-i18n-attr="aria-label:a_level">
+    <button role="tab" aria-selected="true" data-grupo="temas" data-i18n="seg_temas">6 temas</button>
+    <button role="tab" aria-selected="false" data-grupo="subtemas" data-i18n="seg_sub">8 subtemas de migración</button>
   </div>
-  <div class="chips" role="group" aria-label="Tema"></div>
+  <div class="chips" role="group" aria-label="Tema" data-i18n-attr="aria-label:a_chips"></div>
   <article class="panel" aria-live="polite"></article>
 
   <div class="search" id="buscador">
-    <h3>Buscá en los 4.966 titulares</h3>
-    <p class="note">Escribí una palabra o un nombre para ver en qué años y temas aparece. Se buscan solo los titulares, no el texto de los artículos.</p>
+    <h3 data-i18n="k077">Buscá en los 4.966 titulares</h3>
+    <p class="note" data-i18n="k078">Escribí una palabra o un nombre para ver en qué años y temas aparece. Se buscan solo los titulares, no el texto de los artículos.</p>
     <div class="search-row">
-      <label class="sr-only" for="q">Buscar en los titulares</label>
-      <input id="q" type="search" placeholder="Por ejemplo: Darién, Maduro, cumbre" autocomplete="off" spellcheck="false">
+      <label class="sr-only" for="q" data-i18n="k079">Buscar en los titulares</label>
+      <input id="q" type="search" placeholder="Por ejemplo: Darién, Maduro, cumbre" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:a_q">
     </div>
-    <p class="search-try">Probá: <button type="button">Darién</button> <button type="button">Guaidó</button> <button type="button">frontera</button> <button type="button">James</button> <button type="button">ELN</button></p>
+    <p class="search-try"><span data-i18n="try">Probá:</span> <button type="button">Darién</button> <button type="button">Guaidó</button> <button type="button">frontera</button> <button type="button">James</button> <button type="button">ELN</button></p>
     <div class="search-out" aria-live="polite"></div>
   </div>
 </section>
 
 <!-- ============ MÉTODO ============ -->
 <section class="wrap method" id="metodo" aria-labelledby="t5">
-  <p class="flag">Sección 6 · Nota metodológica</p>
-    <h2 id="t5">Cómo se hizo</h2>
+  <p class="flag" data-i18n="k080">Sección 6 · Nota metodológica</p>
+  <h2 id="t5" data-i18n="k081">Cómo se hizo</h2>
   <ol class="pipeline">
-    <li><strong>Corpus.</strong> Artículos de <em>El Tiempo</em> (el diario más leído, asociado históricamente a la derecha) y <em>El Espectador</em> (el más antiguo, asociado históricamente a la izquierda; son etiquetas simplificadas) que contienen la palabra "Venezuela", descargados de Nexis Uni para 2017, 2020 y 2023 y extraídos de PDF. Quitando duplicados por título, el modelo trabaja con 4.966 artículos.</li>
-    <li><strong>Limpieza.</strong> Tokenización, lematización en español, eliminación de palabras vacías y filtro TF-IDF.</li>
-    <li><strong>Cantidad de temas.</strong> Cuatro métricas de ajuste (Griffiths 2004, Deveaud 2014, Cao Juan 2009 y Arun 2010, con <code>ldatuning</code>) señalaron 6 temas.</li>
-    <li><strong>Modelo.</strong> LDA con <code>topicmodels</code> en R. Cada artículo recibe una probabilidad (gamma) para cada tema y se asigna al más probable.</li>
-    <li><strong>Nombres.</strong> Leyendo las 20 palabras más probables y los artículos más representativos de cada tema, con la guía del profesor del curso.</li>
-    <li><strong>Segundo nivel.</strong> El mismo procedimiento sobre los 735 artículos de migración dio 8 subtemas.</li>
+    <li data-i18n="k082"><strong>Corpus.</strong> Artículos de <em>El Tiempo</em> (el diario más leído, asociado históricamente a la derecha) y <em>El Espectador</em> (el más antiguo, asociado históricamente a la izquierda; son etiquetas simplificadas) que contienen la palabra "Venezuela", descargados de Nexis Uni para 2017, 2020 y 2023 y extraídos de PDF. Quitando duplicados por título, el modelo trabaja con 4.966 artículos.</li>
+    <li data-i18n="k083"><strong>Limpieza.</strong> Tokenización, lematización en español, eliminación de palabras vacías y filtro TF-IDF.</li>
+    <li data-i18n="k084"><strong>Cantidad de temas.</strong> Cuatro métricas de ajuste (Griffiths 2004, Deveaud 2014, Cao Juan 2009 y Arun 2010, con <code>ldatuning</code>) señalaron 6 temas.</li>
+    <li data-i18n="k085"><strong>Modelo.</strong> LDA con <code>topicmodels</code> en R. Cada artículo recibe una probabilidad (gamma) para cada tema y se asigna al más probable.</li>
+    <li data-i18n="k086"><strong>Nombres.</strong> Leyendo las 20 palabras más probables y los artículos más representativos de cada tema, con la guía del profesor del curso.</li>
+    <li data-i18n="k087"><strong>Segundo nivel.</strong> El mismo procedimiento sobre los 735 artículos de migración dio 8 subtemas.</li>
   </ol>
 
   <figure class="gamma-fig">
     <figcaption>
-      <h3>¿Qué tan claro es el tema de cada artículo?</h3>
-      <p>Distribución de la probabilidad del tema principal (gamma) en los 4.966 artículos. El <strong>80,5 %</strong> (4.000) supera 0,5 y el <strong>18,6 %</strong> (923) supera 0,9.</p>
+      <h3 data-i18n="k088">¿Qué tan claro es el tema de cada artículo?</h3>
+      <p data-i18n="k089">Distribución de la probabilidad del tema principal (gamma) en los 4.966 artículos. El <strong>80,5 %</strong> (4.000) supera 0,5 y el <strong>18,6 %</strong> (923) supera 0,9.</p>
     </figcaption>
-    <div class="chart gamma" role="img" aria-label="Histograma de gamma: ningún artículo queda por debajo de 0,248, y el umbral más alto es 0,224."></div>
-    <p class="note">El análisis original preveía excluir los artículos ambiguos, con gamma por debajo del promedio de su tema (entre 0,119 y 0,224, la franja sombreada). En la práctica <strong>ninguno quedó afuera</strong>: el gamma más bajo es 0,248, así que los 4.966 artículos están clasificados.</p>
+    <div class="chart gamma" role="img" aria-label="Histograma de gamma: ningún artículo queda por debajo de 0,248, y el umbral más alto es 0,224." data-i18n-attr="aria-label:a_gamma"></div>
+    <p class="note" data-i18n="k090">El análisis original preveía excluir los artículos ambiguos, con gamma por debajo del promedio de su tema (entre 0,119 y 0,224, la franja sombreada). En la práctica <strong>ninguno quedó afuera</strong>: el gamma más bajo es 0,248, así que los 4.966 artículos están clasificados.</p>
   </figure>
 
   <details class="limits">
-    <summary>Limitaciones</summary>
+    <summary data-i18n="k091">Limitaciones</summary>
     <ul>
-      <li><strong>Acceso a los datos.</strong> Nexis Uni limita cuántos artículos se pueden bajar y cómo; el salto de 2023 puede reflejar en parte esa cobertura.</li>
-      <li><strong>Herramientas pensadas para el inglés.</strong> La lematización y la agrupación en español pueden perder matices.</li>
-      <li><strong>Interpretación.</strong> Los nombres salen de palabras clave y artículos representativos, no de un análisis de discurso en profundidad.</li>
-      <li><strong>Costo computacional.</strong> Ajustar y comparar modelos sobre miles de artículos limitó las configuraciones que se probaron.</li>
-      <li><strong>Pocos casos en 2017 dentro de migración</strong> (36 artículos): sus porcentajes cambian mucho con muy pocos artículos.</li>
+      <li data-i18n="k092"><strong>Acceso a los datos.</strong> Nexis Uni limita cuántos artículos se pueden bajar y cómo; el salto de 2023 puede reflejar en parte esa cobertura.</li>
+      <li data-i18n="k093"><strong>Herramientas pensadas para el inglés.</strong> La lematización y la agrupación en español pueden perder matices.</li>
+      <li data-i18n="k094"><strong>Interpretación.</strong> Los nombres salen de palabras clave y artículos representativos, no de un análisis de discurso en profundidad.</li>
+      <li data-i18n="k095"><strong>Costo computacional.</strong> Ajustar y comparar modelos sobre miles de artículos limitó las configuraciones que se probaron.</li>
+      <li data-i18n="k096"><strong>Pocos casos en 2017 dentro de migración</strong> (36 artículos): sus porcentajes cambian mucho con muy pocos artículos.</li>
     </ul>
   </details>
 
   <details class="datatables">
-    <summary>Ver los datos en tablas</summary>
+    <summary data-i18n="k097">Ver los datos en tablas</summary>
     <div class="tables"></div>
   </details>
 </section>
@@ -329,9 +336,9 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="links"><a href="https://emanuelotazu.com/#venezuela-colombia" data-back>← <span>Volver al portafolio</span></a> · <a href="https://github.com/emanuelotazu2/venezuela-colombia-news-topic-modeling">Código y datos en GitHub</a></p>
-    <p>Los textos de los artículos pertenecen a sus diarios y no se redistribuyen; esta página usa solo resúmenes del modelo.</p>
-    <p class="fine">Basado en un proyecto de COMP/STAT 456 (Macalester College) con Maria Sanchez Linares y Nibia Becerra Santillan.</p>
+    <p class="links"><a href="https://emanuelotazu.com/#venezuela-colombia" data-back><span class="arr" aria-hidden="true">←</span> <span>Volver al portafolio</span></a> · <a href="https://github.com/emanuelotazu2/venezuela-colombia-news-topic-modeling" data-i18n="gh">Código y datos en GitHub</a></p>
+    <p data-i18n="k098">Los textos de los artículos pertenecen a sus diarios y no se redistribuyen; esta página usa solo resúmenes del modelo.</p>
+    <p class="fine" data-i18n="k099">Basado en un proyecto de COMP/STAT 456 (Macalester College) con Maria Sanchez Linares y Nibia Becerra Santillan.</p>
   </div>
 </footer>
 

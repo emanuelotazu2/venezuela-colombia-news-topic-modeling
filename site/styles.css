@@ -417,3 +417,27 @@ section[id] { scroll-margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- language switch (ES | PT | EN) ---------- */
+.mast-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.lang-switch { display: inline-flex; flex: none; border: 1px solid var(--rule); }
+.lang-switch button {
+  min-width: 38px; min-height: 36px; padding: 0 8px; border: 0; background: none; cursor: pointer;
+  font: 700 .72rem var(--sans); letter-spacing: .08em; color: var(--ink-2);
+}
+.lang-switch button + button { border-left: 1px solid var(--rule); }
+.lang-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .lang-switch button:not([aria-pressed="true"]):hover { color: var(--ink); background: var(--card); } }
+.lang-switch button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.no-js .lang-switch { display: none; }
+html.i18n-wait body { visibility: hidden; }
+@media (max-width: 600px) {
+  .mast-top { align-items: flex-start; }
+  .mast-right { flex-direction: column-reverse; align-items: flex-end; gap: 8px; }
+  .back { padding: 0 10px; }
+}
+.toc a b { font-weight: inherit; }
+.heads .h-tr { display: block; font: italic 400 .86rem/1.35 var(--serif); color: var(--ink-2); margin-top: 4px; }
+.heads li:first-child .h-tr { font-size: .98rem; }
+.heads .h-tr b { font: 700 .66rem var(--sans); letter-spacing: .1em; text-transform: uppercase; font-style: normal; margin-right: 4px; }
+.heads-note { margin: -4px 0 10px; }

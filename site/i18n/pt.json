@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "lang": "pt",
+  "ogLocale": "pt_BR",
+  "title": "A Venezuela na imprensa colombiana · Modelagem de tópicos 2017–2023",
+  "description": "Que temas aparecem em 4.966 artigos do El Tiempo e do El Espectador sobre a Venezuela, e como mudam entre 2017, 2020 e 2023. Modelagem de tópicos (LDA) em R.",
+  "ogTitle": "A Venezuela na imprensa colombiana, 2017–2023",
+  "ogDescription": "Seis temas, oito subtemas de migração e como mudam em três anos de cobertura. Modelagem de tópicos (LDA) sobre 4.966 artigos."
+ },
+ "js": {
+  "back": "Voltar ao portfólio",
+  "langLabel": "Idioma",
+  "num": {
+   "th": ".",
+   "dec": ",",
+   "pct": "%"
+  },
+  "months": [
+   "Janeiro",
+   "Fevereiro",
+   "Março",
+   "Abril",
+   "Maio",
+   "Junho",
+   "Julho",
+   "Agosto",
+   "Setembro",
+   "Outubro",
+   "Novembro",
+   "Dezembro"
+  ],
+  "monthLetters": [
+   "J",
+   "F",
+   "M",
+   "A",
+   "M",
+   "J",
+   "J",
+   "A",
+   "S",
+   "O",
+   "N",
+   "D"
+  ],
+  "date": "{d} {m} {y}",
+  "monthYear": "{M} de {y}",
+  "article": "artigo",
+  "articles": "artigos",
+  "names": {
+   "diplomacia": "Diplomacia Colômbia–Venezuela",
+   "migracion": "Migração",
+   "futbol": "Futebol",
+   "guerrilla": "Guerrilha",
+   "politica": "Política venezuelana",
+   "ambiente": "Degradação ambiental",
+   "crisis": "Crise migratória venezuelana",
+   "covid": "COVID-19",
+   "salud": "Saúde",
+   "frontera": "Segurança na fronteira",
+   "trata": "Tráfico de migrantes",
+   "darien": "Rota de Darién",
+   "eeuu": "Migrantes venezuelanos e EUA",
+   "gaza": "Gaza"
+  },
+  "short": {
+   "diplomacia": "Diplomacia",
+   "eeuu": "Migrantes e EUA",
+   "crisis": "Crise migratória",
+   "ambiente": "Ambiente",
+   "politica": "Política venez.",
+   "frontera": "Fronteira"
+  },
+  "info": {
+   "diplomacia": {
+    "d": "Relações entre os governos: Petro, Maduro, a oposição venezuelana, eleições e a cúpula sobre a Venezuela que Petro organizou em Bogotá em 2023. Também entram debates de política colombiana no Congresso."
+   },
+   "migracion": {
+    "d": "A situação dos migrantes venezuelanos na Colômbia e em trânsito: fronteira, saúde, pandemia, Darién e a política migratória dos Estados Unidos. A seção 3 o divide em oito subtemas."
+   },
+   "futbol": {
+    "d": "Partidas, seleções, torneios e contratações. A Venezuela aparece em notícias esportivas, não na relação entre os países.",
+    "c": "As manchetes mais representativas são coberturas ao vivo do mercado de transferências. O modelo as agrupa pelo vocabulário esportivo, embora a Venezuela seja um detalhe menor nelas."
+   },
+   "guerrilla": {
+    "d": "Conflito armado e justiça: ELN, FARC, Procuradoria (Fiscalía), processos de paz e casos judiciais contra políticos, como o de Álvaro Uribe ou a fuga de Aida Merlano.",
+    "c": "O nome vem do vocabulário (eln, farc, paz), mas as manchetes mais típicas são judiciais: o tema mistura guerra e tribunais."
+   },
+   "politica": {
+    "d": "O que acontece dentro da Venezuela: o governo Maduro, Caracas, a Procuradoria venezuelana e o caso de Álex Saab, acusado de corrupção em negócios com o governo venezuelano."
+   },
+   "ambiente": {
+    "d": "A Amazônia, a perda de biodiversidade, o carbono e a transição energética na região, junto com o papel das empresas.",
+    "c": "Suas palavras mais prováveis são gerais (países, región, millones). É o tema com o nome mais interpretativo."
+   },
+   "crisis": {
+    "d": "O enquadramento geral da migração: quantos venezuelanos chegam, números, regularização (o ETPV, estatuto de proteção temporária), integração e seu efeito na Colômbia."
+   },
+   "covid": {
+    "d": "Migrantes durante a pandemia: contágios, quarentenas, toques de recolher e fechamento de fronteiras.",
+    "c": "Os 10 artigos de 2017 são anteriores à pandemia: tratam de febre aftosa no gado, um caso de raiva e alertas sanitários na fronteira. Compartilham vocabulário de saúde, não o tema."
+   },
+   "salud": {
+    "d": "Saúde e cidade: o sistema de saúde, médicos venezuelanos que tentam revalidar seus diplomas e alertas pela qualidade do ar em Bogotá.",
+    "c": "Várias manchetes típicas (qualidade do ar, transferências escolares) não falam de migração: o modelo as agrupa pelo vocabulário urbano e de saúde."
+   },
+   "frontera": {
+    "d": "Mortes e riscos no trajeto: naufrágios de migrantes venezuelanos, operações policiais e, em alguns casos, fatos na fronteira dos Estados Unidos."
+   },
+   "trata": {
+    "d": "Tráfico, exploração sexual e violência de gênero. As vítimas que aparecem são sobretudo mulheres, e também crianças."
+   },
+   "darien": {
+    "d": "A travessia da selva entre a Colômbia e o Panamá: riscos, coiotes, máfias e a economia que se forma em torno dos migrantes."
+   },
+   "eeuu": {
+    "d": "A Colômbia como país de trânsito rumo aos Estados Unidos: o fim do Título 42, asilo, vistos e os centros que os Estados Unidos abriram na Colômbia para processar casos."
+   },
+   "gaza": {
+    "d": "A guerra entre Israel e o Hamas e o deslocamento da população de Gaza.",
+    "c": "Não menciona migrantes venezuelanos: o modelo o une à migração pelo vocabulário de deslocamento forçado e vulnerabilidade."
+   }
+  },
+  "peaks": [
+   {
+    "t": "Guaidó em Washington e o Grupo de Lima",
+    "d": "72 artigos de diplomacia; 44 deles têm a mesma data, 20 de fevereiro."
+   },
+   {
+    "t": "A pandemia chega aos migrantes",
+    "d": "62 artigos: venezuelanos sem proteção diante do coronavírus, despejos em Bogotá e a volta à Venezuela. Entram também alertas pela qualidade do ar em Bogotá."
+   },
+   {
+    "t": "A cúpula sobre a Venezuela em Bogotá",
+    "d": "159 artigos, o mês mais alto de qualquer tema. Petro reuniu cerca de vinte países em 25 de abril para falar da crise venezuelana."
+   },
+   {
+    "t": "O caso Sarabia e Benedetti",
+    "d": "127 artigos. O pico não é de guerra: é o escândalo judicial que envolveu Armando Benedetti, então embaixador na Venezuela."
+   },
+   {
+    "t": "Começam as eliminatórias da Copa de 2026",
+    "d": "121 artigos: convocações, a tabela de classificação e a análise das partidas da seleção colombiana."
+   }
+  ],
+  "ui": {
+   "ofYear": "{p} do ano",
+   "weight": "Peso em cada ano",
+   "weightExplain": "Porcentagem dos artigos do ano e número de artigos. Total: {n}.",
+   "weightExplainSub": "Porcentagem dos artigos de migração do ano e número de artigos. Total: {n}.",
+   "kwTitle": "Palavras mais prováveis",
+   "kwMore": "Ver as 20 palavras",
+   "kwLess": "Ver menos",
+   "kwExplain": "Probabilidade da palavra dentro do tema (beta), em %. As palavras estão lematizadas e aparecem em espanhol, como o modelo as leu.",
+   "headsTitle": "Manchetes mais representativas",
+   "headsNote": "As manchetes são citadas no original em espanhol.",
+   "trLabel": "Tradução:",
+   "yearsAria": "Ano das manchetes",
+   "allYears": "Todos os anos",
+   "gamma": "probabilidade do tema no artigo (gamma)",
+   "noneYear": "Nenhum artigo de {y} ficou neste tema.",
+   "fewYear1": "Em {y} este tema tem só um artigo.",
+   "fewYearN": "Em {y} este tema tem só {n} artigos.",
+   "caveat": "Atenção:",
+   "allTopics": "Todos os temas",
+   "noPeak": "Nenhum dos picos marcados é deste tema.",
+   "monthTipOne": "{n} {a} de {t}",
+   "monthTable": "Artigos por mês e tema",
+   "month": "Mês",
+   "total": "Total",
+   "loadErr": "Não foi possível carregar as manchetes. Tente de novo.",
+   "min3": "Digite pelo menos 3 letras.",
+   "loading": "Carregando manchetes…",
+   "none": "Nenhuma manchete contém «{q}».",
+   "sum1": "{n} manchete contém «{q}».",
+   "sumN": "{n} manchetes contêm «{q}».",
+   "byYear": "Por ano",
+   "byTopic": "Por tema",
+   "more": "Ver mais {k} (restam {r})",
+   "bandShort": "limiares",
+   "band": "limiares por tema ({a}–{b})",
+   "tableTopics": "Artigos por tema e ano",
+   "tableSub": "Artigos de migração por subtema e ano",
+   "colTopic": "Tema",
+   "colSub": "Subtema"
+  },
+  "headTr": {
+   "diplomacia": "Petro vai convidar mais setores da oposição venezuelana: isto é o que se sabe",
+   "migracion": "Migrantes venezuelanos não têm proteção contra o coronavírus em Norte de Santander",
+   "futbol": "Mercado de transferências, ao vivo: movimentos de última hora em plena primeira rodada",
+   "guerrilla": "Procuradoria recorre de decisão que negou o arquivamento a favor de Álvaro Uribe",
+   "politica": "Portugal responde a Maduro e diz que foi a Venezuela que atacou seu navio de cruzeiro",
+   "ambiente": "'É fundamental que se esteja recuperando a confiança dos empresários': ministro do Comércio",
+   "crisis": "Migração venezuelana no mundo cresce; números na Colômbia perdem transparência",
+   "covid": "Ao vivo: Venezuela suspende voos domésticos pelo coronavírus e Colômbia confirma 65 casos",
+   "salud": "Continua o alerta por má qualidade do ar; a prefeitura pede cuidados redobrados",
+   "frontera": "Cerca de 19 migrantes venezuelanos morreram afogados em um naufrágio",
+   "trata": "A praga do feminicídio: aumentam os números de violência de gênero na América Latina",
+   "darien": "A indústria migratória de Darién, um negócio lucrativo",
+   "eeuu": "Conheça qual será a estratégia dos Estados Unidos após o fim do Título 42",
+   "gaza": "O El Espectador explica em que pé está a tragédia do conflito Israel-Hamas"
+  }
+ },
+ "html": {
+  "mast_ed": "Edição especial · Dezembro de 2026",
+  "nameplate": "Venezuela na imprensa",
+  "ear_lda": "Modelagem de tópicos (LDA)",
+  "toc_title": "Índice",
+  "toc_1": "Os temas",
+  "toc_2": "Mês a mês",
+  "toc_3": "Migração",
+  "toc_4": "Editorial",
+  "toc_5": "Explorador",
+  "toc_6": "Nota metodológica",
+  "toc_btn": "Índice",
+  "k001": "Análise de dados · Mídia",
+  "k002": "Do que fala a imprensa colombiana quando fala da Venezuela?",
+  "k003": "Um modelo de tópicos (LDA) leu milhares de artigos que mencionam a Venezuela e os agrupou pelo vocabulário que compartilham. Isto é o que ele encontrou, e como muda de um ano para outro.",
+  "k004": "Por <a href=\"https://emanuelotazu.com/pt/\">Emanuel Otazu</a>",
+  "k005": "artigos analisados",
+  "n_total": "4.966",
+  "k006": "temas no corpus",
+  "k007": "subtemas dentro de migração",
+  "k008": "mais cobertura em 2023 do que em 2017",
+  "k009": "Role para começar ↓",
+  "k010": "Seção 1 · Os temas",
+  "k011": "Seis temas, três anos",
+  "k012": "631 → 1.165 → 3.170",
+  "k013": "São os artigos que mencionam a Venezuela no <em>El Tiempo</em> e no <em>El Espectador</em> em 2017, 2020 e 2023. Em 2023 há 5 vezes mais do que em 2017.",
+  "k014": "Parte desse salto pode se dever a quantos artigos a Nexis Uni, a base de onde eles vêm, indexa. Por isso, daqui em diante, a comparação que importa é a proporção de cada tema dentro do seu ano.",
+  "k015": "O modelo separou os artigos em <strong>seis temas</strong>. Ele não sabe nada de política nem de futebol: só vê quais palavras tendem a aparecer juntas. O nome de cada tema foi dado depois, lendo suas palavras e seus artigos mais representativos.",
+  "k016": "Cada artigo ficou no tema de maior probabilidade.",
+  "k017": "Levadas a 100%, as barras mostram que <strong>a mistura muda muito</strong> de um ano para outro, embora os seis temas estejam sempre presentes.",
+  "k018": "Toque ou passe o mouse sobre cada bloco para ver os números.",
+  "k019": "Futebol",
+  "k020": "Em 2017, um em cada três artigos era sobre futebol: <strong>206 de 631 (32,6%)</strong>. Suas palavras-chave (<em lang=\"es\">selección, equipo, partido, brasil, argentina</em>) mostram que a Venezuela aparece em notícias esportivas, não na relação entre os países.",
+  "k021": "Em 2020 cai para 10,1% e em 2023 volta a 17,8%.",
+  "k022": "Migração",
+  "k023": "Passa de <strong>5,7% em 2017 para 20,9% em 2020</strong>: de 36 para 244 artigos. É o ano da pandemia: as manchetes mais típicas falam de migrantes sem proteção diante do coronavírus na fronteira.",
+  "k024": "Em 2023 sua proporção cai para 14,4%, mas os artigos quase dobram: <strong>455</strong>. A seção 3 olha para dentro deste tema.",
+  "k025": "Guerrilha",
+  "k026": "É o tema que mais cresce: <strong>6,7% → 15,8% → 20,9%</strong> (de 42 para 662 artigos).",
+  "k027": "Suas palavras-chave são <em lang=\"es\">eln, fiscalía, paz, farc, policía, justicia</em>. Mistura conflito armado e processos judiciais: vários de seus artigos mais representativos são sobre o caso de Álvaro Uribe.",
+  "k028": "Política venezuelana",
+  "k029": "O que acontece dentro da Venezuela perde peso: <strong>16,0% → 15,7% → 7,6%</strong>. Em números absolutos cresce (101, 183, 242), mas muito menos que o resto.",
+  "k030": "Seus artigos mais representativos tratam de Maduro e do caso de Álex Saab.",
+  "k031": "Diplomacia Colômbia–Venezuela",
+  "k032": "O tema mais estável e o maior em 2020 e 2023: <strong>22,5% → 25,4% → 24,9%</strong>.",
+  "k033": "Palavras-chave: <em lang=\"es\">presidente, petro, gobierno, maduro, oposición, elecciones</em>. Seus cinco artigos mais representativos são de 2023; vários giram em torno da cúpula sobre a Venezuela que Gustavo Petro organizou em Bogotá.",
+  "k034": "Degradação ambiental",
+  "k035": "Mantém-se entre 12% e 17%: <strong>16,5% → 12,0% → 14,4%</strong>.",
+  "k036": "Seu vocabulário é geral (<em lang=\"es\">países, región, millones, mundo</em>). Os artigos mais representativos tratam da Amazônia, do carbono e da transição energética na região, que inclui a Venezuela.",
+  "k037": "Seção 2 · Mês a mês",
+  "k038": "Os picos têm data",
+  "k039": "Cada barra é um mês. Os temas não crescem de forma regular: disparam quando acontece algo concreto.",
+  "month_cap": "Artigos por mês de publicação. Só há dados de 2017, 2020 e 2023; entre esses anos não foram coletados artigos.",
+  "k040": "Ver os dados por mês",
+  "k041": "Seção 3 · Migração",
+  "k042": "Por dentro da migração",
+  "k043": "Pegamos os 735 artigos do tema Migração e aplicamos a eles o mesmo método. Surgem oito subtemas.",
+  "k044": "36 → 244 → 455",
+  "k045": "São os artigos de migração em 2017, 2020 e 2023. Em 2017 são tão poucos que cada um pesa quase três pontos percentuais: convém ler esse ano com cuidado.",
+  "k046": "A forma de contar a migração <strong>muda de um período para outro</strong>. Em 2017 se divide entre a crise geral, a saúde e a fronteira; em 2020 domina a pandemia; em 2023, a rota para os Estados Unidos.",
+  "k047": "COVID-19",
+  "k048": "Em 2020, <strong>86 de 244 artigos (35,2%)</strong>: migrantes sem proteção, quarentenas, fechamento de fronteiras. Em 2023 fica em 8 (1,8%).",
+  "k049": "Por que há 10 artigos de 2017, antes da pandemia? Porque o tema agrupa vocabulário de saúde. Lendo-os, tratam de febre aftosa no gado, um caso de raiva e alertas sanitários na fronteira.",
+  "k050": "Crise migratória venezuelana",
+  "k051": "O enquadramento geral (quantos chegam, o que significa para a Colômbia, regularização) perde peso: <strong>27,8% → 27,0% → 17,6%</strong>.",
+  "k052": "Seu lugar é ocupado por histórias mais específicas: rotas, políticas e riscos concretos.",
+  "k053": "Migrantes venezuelanos e EUA",
+  "k054": "A maior mudança: <strong>1 → 6 → 120 artigos</strong>. Em 2023 é o subtema principal, com 26,4% da migração.",
+  "k055": "Explicam isso o fim do Título 42 em maio de 2023 e os centros que os Estados Unidos abriram na Colômbia para processar casos migratórios: a Colômbia passa a ser vista como país de trânsito.",
+  "k056": "Rota de Darién",
+  "k057": "Não existe em 2017, aparece em 2020 (9 artigos, 3,7%) e chega a <strong>46 em 2023 (10,1%)</strong>.",
+  "k058": "As manchetes mais típicas falam da travessia da selva como negócio: coiotes, máfias e povoados que vivem dos migrantes.",
+  "k059": "Tráfico de migrantes",
+  "k060": "De <strong>4 para 23 e para 74 artigos</strong>; em 2023, 16,3% da migração. Palavras-chave: <em lang=\"es\">mujeres, derechos, violencia, niños</em>. As vítimas que aparecem são sobretudo mulheres.",
+  "k061": "Gaza",
+  "k062": "A descoberta inesperada: <strong>26 artigos em 2023</strong> ficaram dentro de migração, com manchetes sobre a guerra entre Israel e o Hamas.",
+  "k063": "Não mencionam migrantes venezuelanos. Compartilham com eles o vocabulário do deslocamento forçado e da vulnerabilidade, e por isso o modelo os junta.",
+  "k064": "Seção 4 · Editorial",
+  "k065": "O que significa",
+  "k066": "A agenda segue os fatos",
+  "k067": "Migração salta em 2020 com a pandemia; em 2023 crescem a rota de Darién e a mudança na política migratória dos Estados Unidos. A imprensa não fala da Venezuela sempre da mesma forma: cada período tem seu próprio tema.",
+  "k068": "A Venezuela, cada vez mais como assunto colombiano",
+  "k069": "A política interna venezuelana cai de 16,0% para 7,6%, enquanto guerrilha e justiça sobem de 6,7% para 20,9% e a diplomacia de Bogotá se mantém perto de 25%. Uma leitura possível: a Venezuela aparece menos como notícia própria e mais como parte da agenda colombiana.",
+  "k070": "A migração é contada a partir da vulnerabilidade",
+  "k071": "Pandemia, selva, tráfico, mortes na fronteira: quase todos os subtemas compartilham um enquadramento de risco. Por isso um tema sobre Gaza acaba junto aos migrantes venezuelanos.",
+  "k072": "Os temas são vocabulário, não rótulos",
+  "k073": "O modelo agrupa palavras, não assuntos. Por isso há artigos de 2017 em COVID-19, notícias sobre qualidade do ar em \"Saúde\" e contratações em \"Futebol\". Ler os artigos é tão importante quanto o modelo.",
+  "k074": "Seção 5 · Explorador",
+  "k075": "Explore cada tema",
+  "k076": "Escolha um tema para ver suas palavras mais prováveis, quanto pesa em cada ano e as manchetes que o modelo considera mais típicas, no total ou ano a ano.",
+  "seg_temas": "6 temas",
+  "seg_sub": "8 subtemas de migração",
+  "k077": "Busque nas 4.966 manchetes",
+  "k078": "Digite uma palavra ou um nome para ver em que anos e temas aparece. A busca é feita só nas manchetes, não no texto dos artigos. As manchetes estão em espanhol: busque em espanhol.",
+  "k079": "Buscar nas manchetes",
+  "try": "Experimente:",
+  "k080": "Seção 6 · Nota metodológica",
+  "k081": "Como foi feito",
+  "k082": "<strong>Corpus.</strong> Artigos do <em>El Tiempo</em> (o jornal mais lido, historicamente associado à direita) e do <em>El Espectador</em> (o mais antigo, historicamente associado à esquerda; são rótulos simplificados) que contêm a palavra \"Venezuela\", baixados da Nexis Uni para 2017, 2020 e 2023 e extraídos de PDF. Retirando duplicados por título, o modelo trabalha com 4.966 artigos.",
+  "k083": "<strong>Limpeza.</strong> Tokenização, lematização em espanhol, remoção de palavras vazias e filtro TF-IDF.",
+  "k084": "<strong>Número de temas.</strong> Quatro métricas de ajuste (Griffiths 2004, Deveaud 2014, Cao Juan 2009 e Arun 2010, com <code>ldatuning</code>) indicaram 6 temas.",
+  "k085": "<strong>Modelo.</strong> LDA com <code>topicmodels</code> em R. Cada artigo recebe uma probabilidade (gamma) para cada tema e é atribuído ao mais provável.",
+  "k086": "<strong>Nomes.</strong> Lendo as 20 palavras mais prováveis e os artigos mais representativos de cada tema, com a orientação do professor do curso.",
+  "k087": "<strong>Segundo nível.</strong> O mesmo procedimento sobre os 735 artigos de migração resultou em 8 subtemas.",
+  "k088": "Quão claro é o tema de cada artigo?",
+  "k089": "Distribuição da probabilidade do tema principal (gamma) nos 4.966 artigos. <strong>80,5%</strong> (4.000) superam 0,5 e <strong>18,6%</strong> (923) superam 0,9.",
+  "k090": "A análise original previa excluir os artigos ambíguos, com gamma abaixo da média do seu tema (entre 0,119 e 0,224, a faixa sombreada). Na prática <strong>nenhum ficou de fora</strong>: o gamma mais baixo é 0,248, então os 4.966 artigos estão classificados.",
+  "k091": "Limitações",
+  "k092": "<strong>Acesso aos dados.</strong> A Nexis Uni limita quantos artigos podem ser baixados e como; o salto de 2023 pode refletir em parte essa cobertura.",
+  "k093": "<strong>Ferramentas pensadas para o inglês.</strong> A lematização e o agrupamento em espanhol podem perder nuances.",
+  "k094": "<strong>Interpretação.</strong> Os nomes vêm de palavras-chave e artigos representativos, não de uma análise de discurso aprofundada.",
+  "k095": "<strong>Custo computacional.</strong> Ajustar e comparar modelos sobre milhares de artigos limitou as configurações testadas.",
+  "k096": "<strong>Poucos casos em 2017 dentro de migração</strong> (36 artigos): suas porcentagens mudam muito com pouquíssimos artigos.",
+  "k097": "Ver os dados em tabelas",
+  "gh": "Código e dados no GitHub",
+  "k098": "Os textos dos artigos pertencem aos seus jornais e não são redistribuídos; esta página usa só resumos do modelo.",
+  "k099": "Baseado em um projeto de COMP/STAT 456 (Macalester College) com Maria Sanchez Linares e Nibia Becerra Santillan."
+ },
+ "attr": {
+  "a_toc": "Índice do relatório",
+  "a_chart1": "Artigos por ano e por tema. Os números exatos estão na tabela de dados no final.",
+  "a_mchips": "Tema do gráfico mensal",
+  "a_month": "Artigos por mês, de janeiro de 2017 a dezembro de 2023, com os cinco picos mais marcados numerados.",
+  "a_chart2": "Artigos de migração por ano e por subtema. Os números exatos estão na tabela de dados no final.",
+  "a_level": "Nível",
+  "a_chips": "Tema",
+  "a_q": "Por exemplo: Darién, Maduro, cumbre",
+  "a_gamma": "Histograma de gamma: nenhum artigo fica abaixo de 0,248, e o limiar mais alto é 0,224."
+ }
+}

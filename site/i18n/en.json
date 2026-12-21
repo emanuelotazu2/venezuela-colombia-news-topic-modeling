@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "lang": "en",
+  "ogLocale": "en_US",
+  "title": "Venezuela in the Colombian press · Topic modeling 2017–2023",
+  "description": "Which topics appear in 4,966 articles from El Tiempo and El Espectador about Venezuela, and how they change between 2017, 2020 and 2023. Topic modeling (LDA) in R.",
+  "ogTitle": "Venezuela in the Colombian press, 2017–2023",
+  "ogDescription": "Six topics, eight migration subtopics and how they change over three years of coverage. Topic modeling (LDA) on 4,966 articles."
+ },
+ "js": {
+  "back": "Back to portfolio",
+  "langLabel": "Language",
+  "num": {
+   "th": ",",
+   "dec": ".",
+   "pct": "%"
+  },
+  "months": [
+   "January",
+   "February",
+   "March",
+   "April",
+   "May",
+   "June",
+   "July",
+   "August",
+   "September",
+   "October",
+   "November",
+   "December"
+  ],
+  "monthLetters": [
+   "J",
+   "F",
+   "M",
+   "A",
+   "M",
+   "J",
+   "J",
+   "A",
+   "S",
+   "O",
+   "N",
+   "D"
+  ],
+  "date": "{M} {d}, {y}",
+  "monthYear": "{M} {y}",
+  "article": "article",
+  "articles": "articles",
+  "names": {
+   "diplomacia": "Colombia–Venezuela diplomacy",
+   "migracion": "Migration",
+   "futbol": "Football",
+   "guerrilla": "Guerrillas",
+   "politica": "Venezuelan politics",
+   "ambiente": "Environmental degradation",
+   "crisis": "Venezuelan migration crisis",
+   "covid": "COVID-19",
+   "salud": "Health",
+   "frontera": "Border security",
+   "trata": "Migrant trafficking",
+   "darien": "Darién route",
+   "eeuu": "Venezuelan migrants and the U.S.",
+   "gaza": "Gaza"
+  },
+  "short": {
+   "diplomacia": "Diplomacy",
+   "eeuu": "Migrants & U.S.",
+   "crisis": "Migration crisis",
+   "ambiente": "Environment",
+   "politica": "Venez. politics",
+   "frontera": "Border"
+  },
+  "info": {
+   "diplomacia": {
+    "d": "Relations between the governments: Petro, Maduro, the Venezuelan opposition, elections and the summit on Venezuela that Petro hosted in Bogotá in 2023. Debates on Colombian politics in Congress also fall here."
+   },
+   "migracion": {
+    "d": "The situation of Venezuelan migrants in Colombia and in transit: the border, health, the pandemic, the Darién and U.S. migration policy. Section 3 splits it into eight subtopics."
+   },
+   "futbol": {
+    "d": "Matches, national teams, tournaments and transfers. Venezuela appears in sports stories, not in the relationship between the two countries.",
+    "c": "The most representative headlines are live coverage of the transfer market. The model groups them by sports vocabulary, even though Venezuela is a minor detail in them."
+   },
+   "guerrilla": {
+    "d": "Armed conflict and justice: the ELN, the FARC, the Attorney General's Office, peace processes and court cases against politicians, such as Álvaro Uribe's or Aida Merlano's escape.",
+    "c": "The name comes from the vocabulary (eln, farc, paz), but the most typical headlines are about the courts: the topic mixes war and trials."
+   },
+   "politica": {
+    "d": "What happens inside Venezuela: Maduro's government, Caracas, the Venezuelan Attorney General's Office and the case of Álex Saab, accused of corruption in deals with the Venezuelan government."
+   },
+   "ambiente": {
+    "d": "The Amazon, biodiversity loss, carbon and the energy transition in the region, along with the role of companies.",
+    "c": "Its most probable words are general (países, región, millones). It is the topic with the most interpretive name."
+   },
+   "crisis": {
+    "d": "The general framing of migration: how many Venezuelans arrive, figures, regularization (the ETPV temporary protection status), integration and its effect on Colombia."
+   },
+   "covid": {
+    "d": "Migrants during the pandemic: infections, lockdowns, curfews and border closures.",
+    "c": "The 10 articles from 2017 predate the pandemic: they are about foot-and-mouth disease in cattle, a rabies case and health alerts at the border. They share health vocabulary, not the subject."
+   },
+   "salud": {
+    "d": "Health and the city: the health system, Venezuelan doctors seeking to have their degrees recognized and air-quality alerts in Bogotá.",
+    "c": "Several typical headlines (air quality, school transfers) are not about migration: the model groups them by urban and health vocabulary."
+   },
+   "frontera": {
+    "d": "Deaths and dangers along the way: shipwrecks of Venezuelan migrants, police operations and, in some cases, events at the U.S. border."
+   },
+   "trata": {
+    "d": "Trafficking, sexual exploitation and gender-based violence. The victims who appear are mostly women, and also children."
+   },
+   "darien": {
+    "d": "The jungle crossing between Colombia and Panama: risks, smugglers, mafias and the economy that grows up around migrants."
+   },
+   "eeuu": {
+    "d": "Colombia as a transit country on the way to the United States: the end of Title 42, asylum, visas and the centers the United States opened in Colombia to process cases."
+   },
+   "gaza": {
+    "d": "The war between Israel and Hamas and the displacement of Gaza's population.",
+    "c": "It does not mention Venezuelan migrants: the model links it to migration through the vocabulary of forced displacement and vulnerability."
+   }
+  },
+  "peaks": [
+   {
+    "t": "Guaidó in Washington and the Lima Group",
+    "d": "72 diplomacy articles; 44 of them share the same date, February 20."
+   },
+   {
+    "t": "The pandemic reaches the migrants",
+    "d": "62 articles: Venezuelans unprotected against the coronavirus, evictions in Bogotá and the return to Venezuela. Air-quality alerts in Bogotá also fall in here."
+   },
+   {
+    "t": "The summit on Venezuela in Bogotá",
+    "d": "159 articles, the highest month of any topic. Petro gathered some twenty countries on April 25 to discuss the Venezuelan crisis."
+   },
+   {
+    "t": "The Sarabia and Benedetti case",
+    "d": "127 articles. The peak is not about war: it is the judicial scandal involving Armando Benedetti, then ambassador to Venezuela."
+   },
+   {
+    "t": "The 2026 World Cup qualifiers kick off",
+    "d": "121 articles: squad call-ups, the standings and analysis of the Colombian national team's matches."
+   }
+  ],
+  "ui": {
+   "ofYear": "{p} of the year",
+   "weight": "Weight in each year",
+   "weightExplain": "Share of the year's articles and number of articles. Total: {n}.",
+   "weightExplainSub": "Share of the year's migration articles and number of articles. Total: {n}.",
+   "kwTitle": "Most probable words",
+   "kwMore": "See all 20 words",
+   "kwLess": "See fewer",
+   "kwExplain": "Probability of the word within the topic (beta), in %. The words are lemmatized and shown in Spanish, as the model read them.",
+   "headsTitle": "Most representative headlines",
+   "headsNote": "Headlines are quoted in the original Spanish.",
+   "trLabel": "Translation:",
+   "yearsAria": "Year of the headlines",
+   "allYears": "All years",
+   "gamma": "probability of the topic in the article (gamma)",
+   "noneYear": "No article from {y} ended up in this topic.",
+   "fewYear1": "In {y} this topic has only one article.",
+   "fewYearN": "In {y} this topic has only {n} articles.",
+   "caveat": "Note:",
+   "allTopics": "All topics",
+   "noPeak": "None of the marked peaks belongs to this topic.",
+   "monthTipOne": "{n} {a} on {t}",
+   "monthTable": "Articles by month and topic",
+   "month": "Month",
+   "total": "Total",
+   "loadErr": "The headlines could not be loaded. Please try again.",
+   "min3": "Type at least 3 letters.",
+   "loading": "Loading headlines…",
+   "none": "No headline contains “{q}”.",
+   "sum1": "{n} headline contains “{q}”.",
+   "sumN": "{n} headlines contain “{q}”.",
+   "byYear": "By year",
+   "byTopic": "By topic",
+   "more": "See {k} more ({r} left)",
+   "bandShort": "thresholds",
+   "band": "thresholds by topic ({a}–{b})",
+   "tableTopics": "Articles by topic and year",
+   "tableSub": "Migration articles by subtopic and year",
+   "colTopic": "Topic",
+   "colSub": "Subtopic"
+  },
+  "headTr": {
+   "diplomacia": "Petro will invite more sectors of the Venezuelan opposition: here is what is known",
+   "migracion": "Venezuelan migrants have no protection against the coronavirus in Norte de Santander",
+   "futbol": "Transfer market, live: last-minute moves in the middle of the first matchday",
+   "guerrilla": "Attorney General's Office appeals ruling that denied closing the case in favor of Álvaro Uribe",
+   "politica": "Portugal responds to Maduro and says it was Venezuela that attacked its cruise ship",
+   "ambiente": "'It is essential that confidence among business leaders is being restored': trade minister",
+   "crisis": "Venezuelan migration around the world rises; figures in Colombia lose transparency",
+   "covid": "Live: Venezuela suspends domestic flights over coronavirus and Colombia confirms 65 cases",
+   "salud": "Poor air-quality alert stays in place; the city asks for extra precautions",
+   "frontera": "About 19 Venezuelan migrants drowned in a shipwreck",
+   "trata": "The scourge of femicide: gender-violence figures rise in Latin America",
+   "darien": "The Darién migration industry, a lucrative business",
+   "eeuu": "Find out what the United States' strategy will be after the end of Title 42",
+   "gaza": "El Espectador explains where the tragedy of the Israel–Hamas conflict stands"
+  }
+ },
+ "html": {
+  "mast_ed": "Special edition · December 2026",
+  "nameplate": "Venezuela in the press",
+  "ear_lda": "Topic modeling (LDA)",
+  "toc_title": "Contents",
+  "toc_1": "The topics",
+  "toc_2": "Month by month",
+  "toc_3": "Migration",
+  "toc_4": "Editorial",
+  "toc_5": "Explorer",
+  "toc_6": "Methodological note",
+  "toc_btn": "Contents",
+  "k001": "Data analysis · Media",
+  "k002": "What does the Colombian press talk about when it talks about Venezuela?",
+  "k003": "A topic model (LDA) read thousands of articles that mention Venezuela and grouped them by the vocabulary they share. This is what it found, and how it changes from one year to the next.",
+  "k004": "By <a href=\"https://emanuelotazu.com/en/\">Emanuel Otazu</a>",
+  "k005": "articles analyzed",
+  "n_total": "4,966",
+  "k006": "topics in the corpus",
+  "k007": "subtopics within migration",
+  "k008": "more coverage in 2023 than in 2017",
+  "k009": "Scroll down to begin ↓",
+  "k010": "Section 1 · The topics",
+  "k011": "Six topics, three years",
+  "k012": "631 → 1,165 → 3,170",
+  "k013": "These are the articles that mention Venezuela in <em>El Tiempo</em> and <em>El Espectador</em> in 2017, 2020 and 2023. In 2023 there are 5 times as many as in 2017.",
+  "k014": "Part of that jump may come from how many articles Nexis Uni, the database they come from, indexes. That is why, from here on, the comparison that matters is each topic's share within its year.",
+  "k015": "The model split the articles into <strong>six topics</strong>. It knows nothing about politics or football: it only sees which words tend to appear together. We named each topic afterwards, by reading its words and its most representative articles.",
+  "k016": "Each article was assigned to its most probable topic.",
+  "k017": "Scaled to 100%, the bars show that <strong>the mix changes a lot</strong> from one year to the next, although all six topics are always present.",
+  "k018": "Tap or hover over each block to see the numbers.",
+  "k019": "Football",
+  "k020": "In 2017, one in three articles was about football: <strong>206 of 631 (32.6%)</strong>. Its keywords (<em lang=\"es\">selección, equipo, partido, brasil, argentina</em>) show that Venezuela appears in sports stories, not in the relationship between the two countries.",
+  "k021": "In 2020 it falls to 10.1%, and in 2023 it climbs back to 17.8%.",
+  "k022": "Migration",
+  "k023": "It goes from <strong>5.7% in 2017 to 20.9% in 2020</strong>: from 36 to 244 articles. It is the pandemic year: the most typical headlines are about migrants left unprotected against the coronavirus at the border.",
+  "k024": "In 2023 its share drops to 14.4%, but the number of articles nearly doubles: <strong>455</strong>. Section 3 looks inside this topic.",
+  "k025": "Guerrillas",
+  "k026": "It is the fastest-growing topic: <strong>6.7% → 15.8% → 20.9%</strong> (from 42 to 662 articles).",
+  "k027": "Its keywords are <em lang=\"es\">eln, fiscalía, paz, farc, policía, justicia</em>. It mixes armed conflict and court cases: several of its most representative articles are about the Álvaro Uribe case.",
+  "k028": "Venezuelan politics",
+  "k029": "What happens inside Venezuela loses weight: <strong>16.0% → 15.7% → 7.6%</strong>. In absolute numbers it grows (101, 183, 242), but much more slowly than the rest.",
+  "k030": "Its most representative articles are about Maduro and the Álex Saab case.",
+  "k031": "Colombia–Venezuela diplomacy",
+  "k032": "The most stable topic, and the largest in 2020 and 2023: <strong>22.5% → 25.4% → 24.9%</strong>.",
+  "k033": "Keywords: <em lang=\"es\">presidente, petro, gobierno, maduro, oposición, elecciones</em>. Its five most representative articles are from 2023; several revolve around the summit on Venezuela that Gustavo Petro hosted in Bogotá.",
+  "k034": "Environmental degradation",
+  "k035": "It stays between 12% and 17%: <strong>16.5% → 12.0% → 14.4%</strong>.",
+  "k036": "Its vocabulary is general (<em lang=\"es\">países, región, millones, mundo</em>). The most representative articles are about the Amazon, carbon and the energy transition in the region, which includes Venezuela.",
+  "k037": "Section 2 · Month by month",
+  "k038": "The peaks have dates",
+  "k039": "Each bar is a month. Topics do not grow evenly: they spike when something specific happens.",
+  "month_cap": "Articles by month of publication. There is only data for 2017, 2020 and 2023; no articles were collected for the years in between.",
+  "k040": "See the monthly data",
+  "k041": "Section 3 · Migration",
+  "k042": "Inside migration",
+  "k043": "We took the 735 articles in the Migration topic and applied the same method to them. Eight subtopics emerge.",
+  "k044": "36 → 244 → 455",
+  "k045": "These are the migration articles in 2017, 2020 and 2023. In 2017 there are so few that each one weighs almost three percentage points: that year should be read with care.",
+  "k046": "The way migration is told <strong>changes from one period to another</strong>. In 2017 it is split between the general crisis, health and the border; in 2020 the pandemic dominates; in 2023, the route to the United States.",
+  "k047": "COVID-19",
+  "k048": "In 2020, <strong>86 of 244 articles (35.2%)</strong>: unprotected migrants, lockdowns, border closures. In 2023 it is down to 8 (1.8%).",
+  "k049": "Why are there 10 articles from 2017, before the pandemic? Because the topic groups health vocabulary. Reading them, they are about foot-and-mouth disease in cattle, a rabies case and health alerts at the border.",
+  "k050": "Venezuelan migration crisis",
+  "k051": "The general framing (how many arrive, what it means for Colombia, regularization) loses weight: <strong>27.8% → 27.0% → 17.6%</strong>.",
+  "k052": "Its place is taken by more specific stories: routes, policies and concrete risks.",
+  "k053": "Venezuelan migrants and the U.S.",
+  "k054": "The biggest change: <strong>1 → 6 → 120 articles</strong>. In 2023 it is the main subtopic, with 26.4% of migration.",
+  "k055": "It is explained by the end of Title 42 in May 2023 and the centers the United States opened in Colombia to process migration cases: Colombia comes to be seen as a transit country.",
+  "k056": "Darién route",
+  "k057": "It does not exist in 2017, appears in 2020 (9 articles, 3.7%) and reaches <strong>46 in 2023 (10.1%)</strong>.",
+  "k058": "The most typical headlines describe the jungle crossing as a business: smugglers, mafias and towns that live off the migrants.",
+  "k059": "Migrant trafficking",
+  "k060": "From <strong>4 to 23 to 74 articles</strong>; in 2023, 16.3% of migration. Keywords: <em lang=\"es\">mujeres, derechos, violencia, niños</em>. The victims who appear are mostly women.",
+  "k061": "Gaza",
+  "k062": "The unexpected finding: <strong>26 articles in 2023</strong> ended up within migration, with headlines about the war between Israel and Hamas.",
+  "k063": "They do not mention Venezuelan migrants. They share with them the vocabulary of forced displacement and vulnerability, and that is why the model puts them together.",
+  "k064": "Section 4 · Editorial",
+  "k065": "What it means",
+  "k066": "The agenda follows events",
+  "k067": "Migration jumps in 2020 with the pandemic; in 2023 the Darién route and the change in U.S. migration policy grow. The press does not always talk about Venezuela in the same way: each period has its own topic.",
+  "k068": "Venezuela, more and more a Colombian issue",
+  "k069": "Venezuela's internal politics falls from 16.0% to 7.6%, while guerrillas and justice rise from 6.7% to 20.9% and Bogotá's diplomacy stays close to 25%. One possible reading: Venezuela appears less as news in its own right and more as part of the Colombian agenda.",
+  "k070": "Migration is told through vulnerability",
+  "k071": "Pandemic, jungle, trafficking, deaths at the border: almost all the subtopics share a framing of risk. That is why a topic about Gaza ends up next to Venezuelan migrants.",
+  "k072": "Topics are vocabulary, not labels",
+  "k073": "The model groups words, not subjects. That is why there are 2017 articles in COVID-19, stories about air quality in \"Health\" and player transfers in \"Football\". Reading the articles matters as much as the model.",
+  "k074": "Section 5 · Explorer",
+  "k075": "Explore each topic",
+  "k076": "Pick a topic to see its most probable words, how much it weighs each year and the headlines the model considers most typical, overall or year by year.",
+  "seg_temas": "6 topics",
+  "seg_sub": "8 migration subtopics",
+  "k077": "Search the 4,966 headlines",
+  "k078": "Type a word or a name to see in which years and topics it appears. Only the headlines are searched, not the text of the articles. The headlines are in Spanish, so search in Spanish.",
+  "k079": "Search the headlines",
+  "try": "Try:",
+  "k080": "Section 6 · Methodological note",
+  "k081": "How it was done",
+  "k082": "<strong>Corpus.</strong> Articles from <em>El Tiempo</em> (the most widely read newspaper, historically associated with the right) and <em>El Espectador</em> (the oldest, historically associated with the left; these are simplified labels) that contain the word \"Venezuela\", downloaded from Nexis Uni for 2017, 2020 and 2023 and extracted from PDF. After removing duplicates by title, the model works with 4,966 articles.",
+  "k083": "<strong>Cleaning.</strong> Tokenization, Spanish lemmatization, stop-word removal and a TF-IDF filter.",
+  "k084": "<strong>Number of topics.</strong> Four fit metrics (Griffiths 2004, Deveaud 2014, Cao Juan 2009 and Arun 2010, with <code>ldatuning</code>) pointed to 6 topics.",
+  "k085": "<strong>Model.</strong> LDA with <code>topicmodels</code> in R. Each article gets a probability (gamma) for each topic and is assigned to the most probable one.",
+  "k086": "<strong>Names.</strong> By reading the 20 most probable words and the most representative articles of each topic, guided by the course professor.",
+  "k087": "<strong>Second level.</strong> The same procedure on the 735 migration articles produced 8 subtopics.",
+  "k088": "How clear is each article's topic?",
+  "k089": "Distribution of the main topic's probability (gamma) across the 4,966 articles. <strong>80.5%</strong> (4,000) are above 0.5 and <strong>18.6%</strong> (923) are above 0.9.",
+  "k090": "The original analysis planned to exclude ambiguous articles, those with a gamma below their topic's average (between 0.119 and 0.224, the shaded band). In practice <strong>none were left out</strong>: the lowest gamma is 0.248, so all 4,966 articles are classified.",
+  "k091": "Limitations",
+  "k092": "<strong>Data access.</strong> Nexis Uni limits how many articles can be downloaded and how; the 2023 jump may partly reflect that coverage.",
+  "k093": "<strong>Tools designed for English.</strong> Lemmatization and clustering in Spanish can lose nuance.",
+  "k094": "<strong>Interpretation.</strong> The names come from keywords and representative articles, not from an in-depth discourse analysis.",
+  "k095": "<strong>Computational cost.</strong> Fitting and comparing models on thousands of articles limited the configurations that were tried.",
+  "k096": "<strong>Few cases in 2017 within migration</strong> (36 articles): their percentages swing widely with very few articles.",
+  "k097": "See the data as tables",
+  "gh": "Code and data on GitHub",
+  "k098": "The texts of the articles belong to their newspapers and are not redistributed; this page uses only summaries from the model.",
+  "k099": "Based on a COMP/STAT 456 project (Macalester College) with Maria Sanchez Linares and Nibia Becerra Santillan."
+ },
+ "attr": {
+  "a_toc": "Report contents",
+  "a_chart1": "Articles by year and topic. The exact numbers are in the data table at the end.",
+  "a_mchips": "Topic of the monthly chart",
+  "a_month": "Articles by month, from January 2017 to December 2023, with the five most marked peaks numbered.",
+  "a_chart2": "Migration articles by year and subtopic. The exact numbers are in the data table at the end.",
+  "a_level": "Level",
+  "a_chips": "Topic",
+  "a_q": "For example: Darién, Maduro, cumbre",
+  "a_gamma": "Gamma histogram: no article falls below 0.248, and the highest threshold is 0.224."
+ }
+}
