@@ -43,6 +43,19 @@
   </div>
 </header>
 
+<nav class="toc" id="indice" aria-label="Índice del reporte">
+  <p class="toc-title">Índice</p>
+  <ol>
+    <li><a href="#temas-tiempo"><span>1</span> Los temas</a></li>
+    <li><a href="#explorador"><span>2</span> Explorador</a></li>
+    <li><a href="#migracion"><span>3</span> Migración</a></li>
+    <li><a href="#editorial"><span>4</span> Editorial</a></li>
+    <li><a href="#metodo"><span>5</span> Nota metodológica</a></li>
+  </ol>
+</nav>
+<div class="toc-progress" aria-hidden="true"><span></span></div>
+<button class="toc-toggle" type="button" aria-expanded="false" aria-controls="indice">Índice</button>
+
 <section class="front">
   <div class="wrap">
     <p class="kicker">Análisis de datos · Medios</p>
@@ -221,7 +234,7 @@
 </section>
 
 <!-- ============ QUÉ SIGNIFICA ============ -->
-<section class="wrap takeaways" aria-labelledby="t4">
+<section class="wrap takeaways" id="editorial" aria-labelledby="t4">
   <p class="flag">Sección 4 · Editorial</p>
     <h2 id="t4">Qué significa</h2>
   <ol>
@@ -245,7 +258,7 @@
 </section>
 
 <!-- ============ MÉTODO ============ -->
-<section class="wrap method" aria-labelledby="t5">
+<section class="wrap method" id="metodo" aria-labelledby="t5">
   <p class="flag">Sección 5 · Nota metodológica</p>
     <h2 id="t5">Cómo se hizo</h2>
   <ol class="pipeline">

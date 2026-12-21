@@ -21,6 +21,53 @@
     });
   })();
 
+  /* ---------- índice: current chapter, phone menu, progress ---------- */
+  (function toc() {
+    const nav = document.getElementById("indice");
+    if (!nav) return;
+    const links = [...nav.querySelectorAll("a")];
+    const secs = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+    const btn = document.querySelector(".toc-toggle");
+    const bar = document.querySelector(".toc-progress span");
+    const visible = new Set();
+    function mark() {
+      const cur = secs.filter((s) => visible.has(s)).pop();
+      links.forEach((a) => {
+        if (cur && a.hash === "#" + cur.id) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        mark();
+      }, { rootMargin: "-45% 0px -54% 0px" });
+      secs.forEach((s) => io.observe(s));
+    }
+    function setOpen(open, focusBtn) {
+      nav.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) (nav.querySelector("a[aria-current]") || links[0]).focus();
+      else if (focusBtn) btn.focus();
+    }
+    btn.addEventListener("click", () => setOpen(btn.getAttribute("aria-expanded") !== "true"));
+    links.forEach((a) => a.addEventListener("click", () => { if (nav.classList.contains("is-open")) setOpen(false); }));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) setOpen(false, true); });
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("is-open") && !nav.contains(e.target) && e.target !== btn) setOpen(false);
+    });
+    let ticking = false;
+    function onScroll() {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+      btn.classList.toggle("is-shown", scrollY > 240);
+    }
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener("resize", () => { if (matchMedia("(min-width: 1200px)").matches) setOpen(false); onScroll(); });
+    onScroll();
+  })();
+
   const D = window.DATOS;
   if (!D) return;
   const NS = "http://www.w3.org/2000/svg";
