@@ -48,9 +48,9 @@
   <ol>
     <li><a href="#temas-tiempo"><span>1</span> Los temas</a></li>
     <li><a href="#mes-a-mes"><span>2</span> Mes a mes</a></li>
-    <li><a href="#explorador"><span>3</span> Explorador</a></li>
-    <li><a href="#migracion"><span>4</span> Migración</a></li>
-    <li><a href="#editorial"><span>5</span> Editorial</a></li>
+    <li><a href="#migracion"><span>3</span> Migración</a></li>
+    <li><a href="#editorial"><span>4</span> Editorial</a></li>
+    <li><a href="#explorador"><span>5</span> Explorador</a></li>
     <li><a href="#metodo"><span>6</span> Nota metodológica</a></li>
   </ol>
 </nav>
@@ -117,7 +117,7 @@
         <div class="card">
           <h3 class="t-migracion">Migración</h3>
           <p>Pasa de <strong>5,7 % en 2017 a 20,9 % en 2020</strong>: de 36 a 244 artículos. Es el año de la pandemia: los titulares más típicos hablan de migrantes sin protección ante el coronavirus en la frontera.</p>
-          <p>En 2023 su proporción baja a 14,4 %, pero los artículos casi se duplican: <strong>455</strong>. La sección 4 mira adentro de este tema.</p>
+          <p>En 2023 su proporción baja a 14,4 %, pero los artículos casi se duplican: <strong>455</strong>. La sección 3 mira adentro de este tema.</p>
         </div>
       </div>
       <div class="step" data-mode="slope" data-hl="guerrilla">
@@ -169,34 +169,10 @@
   </details>
 </section>
 
-<!-- ============ EXPLORADOR ============ -->
-<section class="explorer wrap" id="explorador" aria-labelledby="t2">
-  <p class="flag">Sección 3 · Explorador</p>
-    <h2 id="t2">Explorá cada tema</h2>
-  <p class="lede">Elegí un tema para ver sus palabras más probables, cuánto pesa cada año y los titulares que el modelo considera más típicos, en total o año por año.</p>
-  <div class="seg" role="tablist" aria-label="Nivel">
-    <button role="tab" aria-selected="true" data-grupo="temas">6 temas</button>
-    <button role="tab" aria-selected="false" data-grupo="subtemas">8 subtemas de migración</button>
-  </div>
-  <div class="chips" role="group" aria-label="Tema"></div>
-  <article class="panel" aria-live="polite"></article>
-
-  <div class="search" id="buscador">
-    <h3>Buscá en los 4.966 titulares</h3>
-    <p class="note">Escribí una palabra o un nombre para ver en qué años y temas aparece. Se buscan solo los titulares, no el texto de los artículos.</p>
-    <div class="search-row">
-      <label class="sr-only" for="q">Buscar en los titulares</label>
-      <input id="q" type="search" placeholder="Por ejemplo: Darién, Maduro, cumbre" autocomplete="off" spellcheck="false">
-    </div>
-    <p class="search-try">Probá: <button type="button">Darién</button> <button type="button">Guaidó</button> <button type="button">frontera</button> <button type="button">James</button> <button type="button">ELN</button></p>
-    <div class="search-out" aria-live="polite"></div>
-  </div>
-</section>
-
 <!-- ============ SCROLLY 2: migración ============ -->
 <section class="scrolly" id="migracion" aria-labelledby="t3">
   <div class="wrap intro">
-    <p class="flag">Sección 4 · Migración</p>
+    <p class="flag">Sección 3 · Migración</p>
     <h2 id="t3">Adentro de la migración</h2>
     <p class="lede">Tomamos los 735 artículos del tema Migración y les aplicamos el mismo método. Aparecen ocho subtemas.</p>
   </div>
@@ -264,7 +240,7 @@
 
 <!-- ============ QUÉ SIGNIFICA ============ -->
 <section class="wrap takeaways" id="editorial" aria-labelledby="t4">
-  <p class="flag">Sección 5 · Editorial</p>
+  <p class="flag">Sección 4 · Editorial</p>
     <h2 id="t4">Qué significa</h2>
   <ol>
     <li>
@@ -284,6 +260,30 @@
       <p>El modelo agrupa palabras, no asuntos. Por eso hay artículos de 2017 en COVID-19, notas sobre calidad del aire en "Salud" y fichajes en "Fútbol". Leer los artículos es tan importante como el modelo.</p>
     </li>
   </ol>
+</section>
+
+<!-- ============ EXPLORADOR ============ -->
+<section class="explorer wrap" id="explorador" aria-labelledby="t2">
+  <p class="flag">Sección 5 · Explorador</p>
+    <h2 id="t2">Explorá cada tema</h2>
+  <p class="lede">Elegí un tema para ver sus palabras más probables, cuánto pesa cada año y los titulares que el modelo considera más típicos, en total o año por año.</p>
+  <div class="seg" role="tablist" aria-label="Nivel">
+    <button role="tab" aria-selected="true" data-grupo="temas">6 temas</button>
+    <button role="tab" aria-selected="false" data-grupo="subtemas">8 subtemas de migración</button>
+  </div>
+  <div class="chips" role="group" aria-label="Tema"></div>
+  <article class="panel" aria-live="polite"></article>
+
+  <div class="search" id="buscador">
+    <h3>Buscá en los 4.966 titulares</h3>
+    <p class="note">Escribí una palabra o un nombre para ver en qué años y temas aparece. Se buscan solo los titulares, no el texto de los artículos.</p>
+    <div class="search-row">
+      <label class="sr-only" for="q">Buscar en los titulares</label>
+      <input id="q" type="search" placeholder="Por ejemplo: Darién, Maduro, cumbre" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="search-try">Probá: <button type="button">Darién</button> <button type="button">Guaidó</button> <button type="button">frontera</button> <button type="button">James</button> <button type="button">ELN</button></p>
+    <div class="search-out" aria-live="polite"></div>
+  </div>
 </section>
 
 <!-- ============ MÉTODO ============ -->

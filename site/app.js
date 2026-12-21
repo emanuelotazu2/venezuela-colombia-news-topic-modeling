@@ -402,7 +402,7 @@
      ===================================================================== */
   const INFO = {
     diplomacia: { d: "Relaciones entre los gobiernos: Petro, Maduro, la oposición venezolana, elecciones y la cumbre sobre Venezuela que Petro organizó en Bogotá en 2023. También entran debates de política colombiana en el Congreso." },
-    migracion: { d: "La situación de los migrantes venezolanos en Colombia y en tránsito: frontera, salud, pandemia, el Darién y la política migratoria de Estados Unidos. La sección 4 lo divide en ocho subtemas." },
+    migracion: { d: "La situación de los migrantes venezolanos en Colombia y en tránsito: frontera, salud, pandemia, el Darién y la política migratoria de Estados Unidos. La sección 3 lo divide en ocho subtemas." },
     futbol: { d: "Partidos, selecciones, torneos y fichajes. Venezuela aparece en notas deportivas, no en la relación entre los países.", c: "Los titulares más representativos son coberturas en vivo del mercado de fichajes. El modelo los agrupa por vocabulario deportivo, aunque Venezuela sea un dato menor en ellos." },
     guerrilla: { d: "Conflicto armado y justicia: ELN, FARC, Fiscalía, procesos de paz y casos judiciales contra políticos, como el de Álvaro Uribe o la fuga de Aida Merlano.", c: "El nombre viene del vocabulario (eln, farc, paz), pero los titulares más típicos son judiciales: el tema mezcla guerra y tribunales." },
     politica: { d: "Lo que pasa dentro de Venezuela: el gobierno de Maduro, Caracas, la Fiscalía venezolana y el caso de Álex Saab, señalado por corrupción en negocios con el gobierno venezolano." },
