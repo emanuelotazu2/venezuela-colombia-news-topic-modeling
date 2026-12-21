@@ -87,6 +87,12 @@ Rscript R/build_site_data.R   # rebuilds site/data.js (needs dplyr and jsonlite)
 python3 -m http.server 8000 --directory site   # preview at http://localhost:8000
 ```
 
+The month-by-month chart, the headlines by year and the headline search need the classified article files
+(`classified_articles.csv`, `classified_migration.csv`) in `data/articles/`. That folder is not in the repository because
+the article text is licensed; the script only exports dates, topics and headlines (`site/data.js` and
+`site/titulares.json`, which the page loads only when someone uses the search). Without those files the script skips
+these parts and the page hides them.
+
 On Cloudflare it is a Worker with static assets (`wrangler.jsonc`, project `venezuela-colombia-report`) connected
 to this repository: branch `main`, no build command, deploy command `npx wrangler deploy`. The custom domain is set in
 the Worker's settings (Domains & Routes).

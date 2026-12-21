@@ -79,6 +79,7 @@
   const fmtP = (p, d = 1) => (Math.round(p * 10 ** d) / 10 ** d).toFixed(d).replace(".", ",") + " %";
   const fmtDec = (x, d) => x.toFixed(d).replace(".", ",");
   const col = (slot) => `var(--c${slot})`;
+  const MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
   /* ---------- helpers ---------- */
   function el(tag, attrs, parent) {
@@ -401,7 +402,7 @@
      ===================================================================== */
   const INFO = {
     diplomacia: { d: "Relaciones entre los gobiernos: Petro, Maduro, la oposición venezolana, elecciones y la cumbre sobre Venezuela que Petro organizó en Bogotá en 2023. También entran debates de política colombiana en el Congreso." },
-    migracion: { d: "La situación de los migrantes venezolanos en Colombia y en tránsito: frontera, salud, pandemia, el Darién y la política migratoria de Estados Unidos. La sección 3 lo divide en ocho subtemas." },
+    migracion: { d: "La situación de los migrantes venezolanos en Colombia y en tránsito: frontera, salud, pandemia, el Darién y la política migratoria de Estados Unidos. La sección 4 lo divide en ocho subtemas." },
     futbol: { d: "Partidos, selecciones, torneos y fichajes. Venezuela aparece en notas deportivas, no en la relación entre los países.", c: "Los titulares más representativos son coberturas en vivo del mercado de fichajes. El modelo los agrupa por vocabulario deportivo, aunque Venezuela sea un dato menor en ellos." },
     guerrilla: { d: "Conflicto armado y justicia: ELN, FARC, Fiscalía, procesos de paz y casos judiciales contra políticos, como el de Álvaro Uribe o la fuga de Aida Merlano.", c: "El nombre viene del vocabulario (eln, farc, paz), pero los titulares más típicos son judiciales: el tema mezcla guerra y tribunales." },
     politica: { d: "Lo que pasa dentro de Venezuela: el gobierno de Maduro, Caracas, la Fiscalía venezolana y el caso de Álex Saab, señalado por corrupción en negocios con el gobierno venezolano." },
@@ -419,7 +420,8 @@
   const exp = document.getElementById("explorador");
   const chipsBox = exp.querySelector(".chips");
   const panel = exp.querySelector(".panel");
-  const ex = { grupo: "temas", id: "diplomacia", allKw: false };
+  const ex = { grupo: "temas", id: "diplomacia", allKw: false, anio: -1 };
+  const fmtFecha = (f) => { const [y, m, d] = f.split("-"); return `${+d} ${MESES[+m - 1].toLowerCase()} ${y}`; };
 
   function renderChips() {
     chipsBox.textContent = "";
@@ -441,6 +443,7 @@
     const kw = ex.allKw ? it.palabras : it.palabras.slice(0, 10);
     const maxB = it.palabras[0].b;
     const total = it.n.reduce((a, b) => a + b, 0);
+    const heads = ex.anio >= 0 && it.por_anio ? it.por_anio[ex.anio] : it.titulares;
 
     panel.innerHTML = `
       <header>
@@ -465,13 +468,21 @@
       </div>
       <div class="full">
         <h4>Titulares más representativos</h4>
-        <ol class="heads">
-          ${it.titulares.map((t) => `<li>${esc(t.t)}<span class="g">probabilidad del tema en el artículo (gamma): ${fmtDec(t.g, 3)}</span></li>`).join("")}
-        </ol>
+        ${it.por_anio ? `<div class="yr-seg" role="group" aria-label="Año de los titulares">
+          ${[-1, 0, 1, 2].map((i) => `<button type="button" data-anio="${i}" aria-pressed="${ex.anio === i}">${i < 0 ? "Todos los años" : YEARS[i]}</button>`).join("")}
+        </div>` : ""}
+        ${heads.length ? `<ol class="heads">
+          ${heads.map((t) => `<li>${esc(t.t)}<span class="g">${t.f ? fmtFecha(t.f) + " · " : ""}probabilidad del tema en el artículo (gamma): ${fmtDec(t.g, 3)}</span></li>`).join("")}
+        </ol>` : `<p class="note">Ningún artículo de ${YEARS[ex.anio]} quedó en este tema.</p>`}
+        ${ex.anio >= 0 && heads.length && heads.length < 5 ? `<p class="explain">En ${YEARS[ex.anio]} este tema tiene solo ${heads.length === 1 ? "un artículo" : heads.length + " artículos"}.</p>` : ""}
       </div>
       ${info.c ? `<p class="caveat"><strong>Ojo:</strong> ${esc(info.c)}</p>` : ""}`;
 
     panel.querySelector(".kw-more").addEventListener("click", () => { ex.allKw = !ex.allKw; renderPanel(); });
+    panel.querySelectorAll(".yr-seg button").forEach((bt) => bt.addEventListener("click", () => {
+      ex.anio = +bt.dataset.anio; renderPanel();
+      panel.querySelector(`.yr-seg button[data-anio="${ex.anio}"]`).focus();
+    }));
     requestAnimationFrame(() => requestAnimationFrame(() => {
       panel.querySelectorAll("[data-w]").forEach((n) => { n.style.width = n.dataset.w + "%"; });
     }));
@@ -488,6 +499,174 @@
   });
   renderChips();
   renderPanel();
+
+  /* =====================================================================
+     Month by month
+     ===================================================================== */
+  (function monthChart() {
+    const M = D.mensual;
+    const sec = document.getElementById("mes-a-mes");
+    if (!M) { if (sec) sec.hidden = true; return; }
+    const box = sec.querySelector(".month-chart");
+    const chips = sec.querySelector(".month-chips");
+    const peaksBox = sec.querySelector(".peaks");
+    const T = D.temas;
+    const byId = Object.fromEntries(T.map((t) => [t.id, t]));
+    // Peaks checked against the headlines of each month (see R/build_site_data.R for the counts)
+    const PEAKS = [
+      { mes: "2020-02", tema: "diplomacia", t: "Guaidó en Washington y el Grupo de Lima", d: "72 artículos de diplomacia; 44 de ellos tienen la misma fecha, el 20 de febrero." },
+      { mes: "2020-04", tema: "migracion", t: "La pandemia llega a los migrantes", d: "62 artículos: venezolanos sin protección ante el coronavirus, desalojos en Bogotá y el regreso a Venezuela. Entran también alertas por la calidad del aire en Bogotá." },
+      { mes: "2023-04", tema: "diplomacia", t: "La cumbre sobre Venezuela en Bogotá", d: "159 artículos, el mes más alto de cualquier tema. Petro reunió a una veintena de países el 25 de abril para hablar de la crisis venezolana." },
+      { mes: "2023-06", tema: "guerrilla", t: "El caso Sarabia y Benedetti", d: "127 artículos. El pico no es de guerra: es el escándalo judicial que involucró a Armando Benedetti, entonces embajador en Venezuela." },
+      { mes: "2023-09", tema: "futbol", t: "Arrancan las eliminatorias al Mundial 2026", d: "121 artículos: convocatorias, la tabla de posiciones y el análisis de los partidos de la Selección Colombia." },
+    ];
+    let sel = "todos";
+    const val = (i) => (sel === "todos" ? T.reduce((a, t) => a + M.temas[t.id][i], 0) : M.temas[sel][i]);
+    const mesLargo = (k) => { const [y, m] = M.meses[k].split("-"); return `${MESES[+m - 1]} de ${y}`; };
+
+    function renderChips() {
+      chips.textContent = "";
+      [{ id: "todos", nombre: "Todos los temas" }, ...T].forEach((t) => {
+        const b = h("button", { class: "chip", type: "button", "aria-pressed": String(t.id === sel) },
+          `${t.slot ? `<i style="background:${col(t.slot)}"></i>` : ""}${esc(t.nombre)}`);
+        b.addEventListener("click", () => { sel = t.id; renderChips(); draw(); renderPeaks(); });
+        chips.appendChild(b);
+      });
+    }
+    function visiblePeaks() { return PEAKS.map((p, i) => ({ ...p, n: i + 1 })).filter((p) => sel === "todos" || p.tema === sel); }
+    function renderPeaks() {
+      peaksBox.innerHTML = visiblePeaks().map((p) => `<li><span class="pk-n">${p.n}</span><div><p class="pk-when">${esc(mesLargo(M.meses.indexOf(p.mes)))} · <i style="background:${col(byId[p.tema].slot)}"></i>${esc(byId[p.tema].nombre)}</p><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></li>`).join("")
+        || `<li class="pk-none">Ninguno de los picos señalados es de este tema.</li>`;
+    }
+
+    const svg = el("svg", { width: "100%", height: "100%" }, box);
+    function draw() {
+      svg.textContent = "";
+      const W = box.clientWidth, H = box.clientHeight;
+      const small = W < 560;
+      const m = { t: 26, r: 6, b: 40, l: small ? 30 : 38 };
+      const gapYear = small ? 10 : 22;
+      const iw = W - m.l - m.r - gapYear * 2, ih = H - m.t - m.b;
+      const bw = iw / 36;
+      const xOf = (k) => m.l + k * bw + Math.floor(k / 12) * gapYear;
+      const vals = M.meses.map((_, k) => val(k));
+      const ymax = niceMax(Math.max(...vals));
+      const y = (v) => m.t + ih - (v / ymax) * ih;
+      const g = el("g", { class: "grid" }, svg);
+      const ax = el("g", { class: "axis" }, svg);
+      [0, 0.5, 1].forEach((f) => {
+        const v = ymax * f;
+        el("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g);
+        el("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, ax).textContent = fmtN(Math.round(v));
+      });
+      YEARS.forEach((yr, j) => {
+        const x0 = xOf(j * 12), x1 = xOf(j * 12 + 11) + bw;
+        el("line", { x1: x0, x2: x1, y1: m.t + ih + 0.5, y2: m.t + ih + 0.5, class: "base" }, svg);
+        const t = el("text", { x: (x0 + x1) / 2, y: H - 6, "text-anchor": "middle", class: "yr-lab" }, ax);
+        t.textContent = yr;
+        if (!small) ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"].forEach((L, k) => {
+          el("text", { x: xOf(j * 12 + k) + bw / 2, y: m.t + ih + 15, "text-anchor": "middle", class: "mo-lab" }, ax).textContent = L;
+        });
+      });
+      const pad = Math.max(1, bw * 0.16);
+      const gb = el("g", {}, svg);
+      M.meses.forEach((mes, k) => {
+        const x = xOf(k) + pad / 2, w = Math.max(1, bw - pad);
+        if (sel === "todos") {
+          let acc = 0;
+          T.forEach((t) => {
+            const v = M.temas[t.id][k]; if (!v) return;
+            el("rect", { x, y: y(acc + v), width: w, height: Math.max(0, y(acc) - y(acc + v)), fill: col(t.slot), class: "mseg" }, gb);
+            acc += v;
+          });
+        } else if (vals[k]) {
+          el("rect", { x, y: y(vals[k]), width: w, height: y(0) - y(vals[k]), fill: col(byId[sel].slot) }, gb);
+        }
+        const hit = el("rect", { x: xOf(k), y: m.t, width: bw, height: ih, fill: "transparent", class: "hit" }, svg);
+        bindTip(hit, () => {
+          const rows = sel === "todos"
+            ? T.map((t) => ({ t, v: M.temas[t.id][k] })).filter((r) => r.v).sort((a, b) => b.v - a.v)
+              .map((r) => `<div class="tr"><i style="background:${col(r.t.slot)}"></i>${esc(r.t.nombre)}<b>${fmtN(r.v)}</b></div>`).join("")
+            : "";
+          return `<strong>${esc(mesLargo(k))}</strong><div>${fmtN(vals[k])} artículos${sel === "todos" ? "" : " de " + esc(byId[sel].nombre)}</div>${rows}`;
+        });
+      });
+      visiblePeaks().forEach((p) => {
+        const k = M.meses.indexOf(p.mes);
+        const cx = xOf(k) + bw / 2, cy = y(vals[k]) - 13;
+        el("circle", { cx, cy, r: 9, class: "pk-dot" }, svg);
+        el("text", { x: cx, y: cy + 3.5, "text-anchor": "middle", class: "pk-num" }, svg).textContent = p.n;
+      });
+    }
+
+    // data table (accessible alternative)
+    const tb = sec.querySelector(".month-table");
+    tb.innerHTML = `<table><caption>Artículos por mes y tema</caption><thead><tr><th>Mes</th>${T.map((t) => `<th>${esc(t.nombre)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${
+      M.meses.map((_, k) => `<tr><td>${esc(mesLargo(k))}</td>${T.map((t) => `<td>${fmtN(M.temas[t.id][k])}</td>`).join("")}<td>${fmtN(T.reduce((a, t) => a + M.temas[t.id][k], 0))}</td></tr>`).join("")}</tbody></table>`;
+
+    renderChips(); renderPeaks(); draw();
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
+  })();
+
+  /* =====================================================================
+     Headline search (index loaded on first use)
+     ===================================================================== */
+  (function search() {
+    const box = document.getElementById("buscador");
+    if (!box || !D.mensual) { if (box) box.hidden = true; return; }
+    const input = box.querySelector("#q");
+    const out = box.querySelector(".search-out");
+    const norm = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    let idx = null, loading = null, shown = 25, last = "";
+    function load() {
+      if (!loading) loading = fetch("titulares.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((j) => { idx = j; idx.n = j.a.map((x) => norm(x[0])); return j; })
+        .catch(() => { loading = null; out.innerHTML = `<p class="note">No se pudieron cargar los titulares. Probá de nuevo.</p>`; });
+      return loading;
+    }
+    function hl(t, q) {
+      // normalize character by character so positions map back to the original headline
+      const chars = [...t], map = [];
+      let n = "";
+      chars.forEach((ch, k) => { const c = norm(ch); for (let j = 0; j < c.length; j++) map.push(k); n += c; });
+      const i = n.indexOf(q);
+      if (i < 0) return esc(t);
+      const a = map[i], b = map[i + q.length - 1] + 1;
+      return esc(chars.slice(0, a).join("")) + "<mark>" + esc(chars.slice(a, b).join("")) + "</mark>" + esc(chars.slice(b).join(""));
+    }
+    function run() {
+      const raw = input.value.trim();
+      const q = norm(raw);
+      if (q !== last) shown = 25;
+      last = q;
+      if (q.length < 3) { out.innerHTML = q ? `<p class="note">Escribí al menos 3 letras.</p>` : ""; return; }
+      if (!idx) { out.innerHTML = `<p class="note">Cargando titulares…</p>`; load().then(() => idx && run()); return; }
+      const hits = [];
+      idx.n.forEach((n, i) => { if (n.includes(q)) hits.push(idx.a[i]); });
+      if (!hits.length) { out.innerHTML = `<p class="note">Ningún titular contiene «${esc(raw)}».</p>`; return; }
+      const porAnio = YEARS.map((yr) => hits.filter((x) => x[1].startsWith(String(yr))).length);
+      const porTema = D.temas.map((t, i) => ({ t, v: hits.filter((x) => x[2] === i).length })).filter((r) => r.v).sort((a, b) => b.v - a.v);
+      const maxA = Math.max(...porAnio);
+      const list = hits.slice().sort((a, b) => (a[1] < b[1] ? 1 : -1));
+      out.innerHTML = `
+        <p class="s-sum"><strong>${fmtN(hits.length)}</strong> ${hits.length === 1 ? "titular contiene" : "titulares contienen"} «${esc(raw)}».</p>
+        <div class="s-grid">
+          <div><h4>Por año</h4>${YEARS.map((yr, i) => `<div class="yr"><span>${yr}</span><span class="track"><span class="fill" style="width:${maxA ? (porAnio[i] / maxA) * 100 : 0}%"></span></span><span class="v"><b>${fmtN(porAnio[i])}</b></span></div>`).join("")}</div>
+          <div><h4>Por tema</h4><ul class="s-temas">${porTema.map((r) => `<li><i style="background:${col(r.t.slot)}"></i>${esc(r.t.nombre)}<b>${fmtN(r.v)}</b></li>`).join("")}</ul></div>
+        </div>
+        <ol class="s-list">${list.slice(0, shown).map((x) => {
+          const t = D.temas[x[2]], s = x[3] >= 0 ? D.subtemas[x[3]] : null;
+          return `<li><span class="s-meta">${fmtFecha(x[1])} · <i style="background:${col(t.slot)}"></i>${esc(t.nombre)}${s ? " · " + esc(s.nombre) : ""}</span>${hl(x[0], q)}</li>`;
+        }).join("")}</ol>
+        ${list.length > shown ? `<button type="button" class="kw-more s-more">Ver ${fmtN(Math.min(25, list.length - shown))} más (quedan ${fmtN(list.length - shown)})</button>` : ""}`;
+      const more = out.querySelector(".s-more");
+      if (more) more.addEventListener("click", () => { shown += 25; run(); });
+    }
+    let t;
+    input.addEventListener("focus", load, { once: true });
+    input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 160); });
+    box.querySelectorAll(".search-try button").forEach((b) => b.addEventListener("click", () => { input.value = b.textContent; run(); }));
+  })();
 
   /* =====================================================================
      Gamma histogram

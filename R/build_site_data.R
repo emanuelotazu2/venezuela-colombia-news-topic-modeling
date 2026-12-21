@@ -1,6 +1,7 @@
 # Builds site/data.js, the only data the interactive report reads.
 # Input: the summary tables in data/tables/ (no article text needed).
 # Usage, from the project root:  Rscript R/build_site_data.R
+`%|%` <- function(x, y) ifelse(is.na(x), y, x)
 suppressPackageStartupMessages({
   library(dplyr)
   library(jsonlite)
@@ -83,6 +84,53 @@ datos <- list(
     bins = list(desde = cortes[-length(cortes)], n = hist_n)
   )
 )
+
+# ---- Article-level extras (dates, per-year headlines, search index) ----
+# Need data/articles/classified_articles.csv and classified_migration.csv (licensed, not in the repo).
+# Only dates, topics and headlines leave this script; article text never does.
+arts_file <- "data/articles/classified_articles.csv"
+mig_file  <- "data/articles/classified_migration.csv"
+if (file.exists(arts_file) && file.exists(mig_file)) {
+  cols <- c("ID", "title", "topic_name", "max_gamma", "date", "year")
+  leer_art <- function(f) read.csv(f, encoding = "UTF-8", stringsAsFactors = FALSE, colClasses = "character")[, cols] %>%
+    mutate(max_gamma = as.numeric(max_gamma), year = as.integer(year), mes = substr(date, 1, 7), title = limpiar(title))
+  arts <- leer_art(arts_file)
+  mig  <- leer_art(mig_file)
+  # The migration file has its own ID numbering: articles are matched by headline, which is unique in both files
+  stopifnot(nrow(arts) == datos$gamma$n, !anyDuplicated(arts$title), !anyDuplicated(mig$title), all(mig$title %in% arts$title))
+
+  meses <- as.vector(outer(sprintf("%02d", 1:12), years, function(m, y) paste0(y, "-", m)))
+  meses <- meses[order(meses)]
+  mensual <- lapply(temas$topic_name, function(tn) {
+    v <- arts %>% filter(topic_name == tn) %>% count(mes)
+    as.integer(v$n[match(meses, v$mes)] %|% 0L)
+  })
+  names(mensual) <- temas$id
+  datos$mensual <- list(meses = meses, temas = mensual)
+
+  por_anio <- function(df, tn) lapply(years, function(y) {
+    t <- df %>% filter(topic_name == tn, year == y) %>% arrange(desc(max_gamma)) %>% head(5)
+    lapply(seq_len(nrow(t)), function(j) list(t = t$title[j], g = round(t$max_gamma[j], 4), f = t$date[j]))
+  })
+  for (i in seq_along(datos$temas))    datos$temas[[i]]$por_anio    <- por_anio(arts, temas$topic_name[i])
+  for (i in seq_along(datos$subtemas)) datos$subtemas[[i]]$por_anio <- por_anio(mig,  subtemas$topic_name[i])
+
+  # Search index: headline, date, topic index, migration subtopic index (-1 if none), loaded on demand
+  idx <- arts %>%
+    left_join(mig %>% select(title, sub = topic_name), by = "title") %>%
+    mutate(ti = match(topic_name, temas$topic_name) - 1L,
+           si = ifelse(is.na(sub), -1L, match(sub, subtemas$topic_name) - 1L)) %>%
+    arrange(date, ID)
+  stopifnot(!anyNA(idx$ti), !anyNA(idx$si), sum(idx$si >= 0) == nrow(mig),
+            all(idx$topic_name[idx$si >= 0] == "Migration"))
+  writeLines(toJSON(list(temas = temas$id, subtemas = subtemas$id,
+                         a = unname(Map(function(t, d, ti, si) list(t, d, ti, si), idx$title, idx$date, idx$ti, idx$si))),
+                    auto_unbox = TRUE),
+             "site/titulares.json", useBytes = TRUE)
+  message("site/titulares.json: ", file.size("site/titulares.json"), " bytes, ", nrow(idx), " titulares")
+} else {
+  message("Sin data/articles/: se omiten la vista mensual, los titulares por año y el buscador.")
+}
 
 dir.create("site", showWarnings = FALSE)
 writeLines(
