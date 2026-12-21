@@ -1,23 +1,49 @@
 <!DOCTYPE html>
-<!-- Link-preview image (site/og.png). Render from the project root with Google Chrome:
-     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
-       --window-size=1200,630 --screenshot=site/og.png "file://$PWD/tools/og.html" -->
-<html><head><meta charset="utf-8"><style>
-html,body{margin:0;width:1200px;height:630px;background:#fbfaf7;color:#1b1a18;font-family:-apple-system,system-ui,sans-serif}
-.w{display:flex;height:630px;padding:64px 70px;box-sizing:border-box;gap:56px;align-items:center}
-.t{flex:1}.k{font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#5d5a54;margin:0 0 22px}
-h1{font-family:"Iowan Old Style",Georgia,serif;font-weight:600;font-size:60px;line-height:1.08;margin:0 0 26px;letter-spacing:-.01em}
-p{font-size:25px;color:#5d5a54;margin:0;line-height:1.35}.u{margin-top:30px;font-size:21px;color:#1b1a18;font-weight:600}
-.c{display:flex;gap:22px;align-items:flex-end;height:430px}.col{display:flex;flex-direction:column;align-items:center;gap:10px}
-.bar{width:92px;height:400px;display:flex;flex-direction:column-reverse;gap:3px}.y{font-weight:600;font-size:21px}
-</style></head><body><div class="w"><div class="t">
-<p class="k">Modelado de temas · 2017, 2020 y 2023</p>
-<h1>¿De qué habla la prensa colombiana cuando habla de Venezuela?</h1>
-<p>Seis temas y ocho subtemas de migración en 4.966 artículos de El Tiempo y El Espectador.</p>
-<p class="u">venezuela-colombia.emanuelotazu.com</p></div><div class="c" id="c"></div></div>
+<!-- Link-preview image (site/og.png), in the report's newspaper style. Render from the project root with Google Chrome,
+     using a throwaway profile so Chrome leaves no cache behind:
+     P=$(mktemp -d); "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --user-data-dir="$P" --allow-file-access-from-files --window-size=1200,630 \
+       --screenshot=site/og.png "file://$PWD/tools/og.html"; rm -rf "$P" -->
+<html lang="es"><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1200px;height:630px;background:#f5f1e8;color:#1a1816;overflow:hidden}
+.w{box-sizing:border-box;height:630px;padding:34px 56px 30px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#4f4b45;padding-bottom:12px}
+.name{font:700 82px/1 "Bodoni 72",Didot,"Bodoni MT",Georgia,serif;text-align:center;margin:0;padding:16px 0 12px;border-top:5px double #1a1816;letter-spacing:-.01em}
+.ears{display:flex;justify-content:space-between;border-top:1px solid #1a1816;border-bottom:5px double #1a1816;padding:8px 0;
+  font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.body{flex:1;display:flex;gap:48px;padding-top:28px;min-height:0}
+.t{flex:1;display:flex;flex-direction:column}
+.k{font:700 15px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a8231c;margin:0 0 12px}
+h1{font:700 44px/1.08 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:0;letter-spacing:-.005em}
+.dek{font:italic 22px/1.4 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color:#4f4b45;margin:18px 0 0}
+.by{margin:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #d3ccbd;padding-top:12px;
+  font:600 16px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.by span:last-child{text-transform:none;letter-spacing:0;font-weight:400;color:#4f4b45}
+.chart{width:500px;display:flex;flex-direction:column}
+.cap{font:700 13px "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid #1a1816;padding-bottom:6px;margin:0 0 10px}
+svg{flex:1}
+.yr{font:700 17px "Bodoni 72",Didot,Georgia,serif;fill:#1a1816}
+</style></head><body><div class="w">
+<div class="top"><span>Edición especial</span><span>Modelado de temas (LDA)</span></div>
+<p class="name">Venezuela en la prensa</p>
+<div class="ears"><span>El Tiempo · El Espectador</span><span>4.966 artículos</span><span>2017 · 2020 · 2023</span></div>
+<div class="body">
+  <div class="t">
+    <p class="k">Análisis de datos · Medios</p>
+    <h1>¿De qué habla la prensa colombiana cuando habla de Venezuela?</h1>
+    <p class="dek">Seis temas, tres años y los picos de cada mes en El Tiempo y El Espectador.</p>
+    <p class="by"><span>Por Emanuel Otazu</span><span>venezuela-colombia.emanuelotazu.com</span></p>
+  </div>
+  <div class="chart"><p class="cap">Artículos por mes y tema</p><svg id="c"></svg></div>
+</div></div>
 <script src="../site/data.js"></script><script>
-const C=["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17"];const c=document.getElementById('c');
-DATOS.anios.forEach((y,i)=>{const col=document.createElement('div');col.className='col';const b=document.createElement('div');b.className='bar';
-DATOS.temas.forEach(t=>{const s=document.createElement('div');s.style.background=C[t.slot-1];s.style.height=(t.pct[i]*(400-15)/100)+'px';b.appendChild(s)});
-col.appendChild(b);const l=document.createElement('div');l.className='y';l.textContent=y;col.appendChild(l);c.appendChild(col)});
+const C=["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17"];
+const M=DATOS.mensual,T=DATOS.temas,svg=document.getElementById('c'),NS="http://www.w3.org/2000/svg";
+const W=svg.clientWidth,H=svg.clientHeight,b=26,gap=14,bw=(W-gap*2)/36,ih=H-b;
+const tot=M.meses.map((_,k)=>T.reduce((a,t)=>a+M.temas[t.id][k],0)),max=Math.max(...tot);
+const mk=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+M.meses.forEach((_,k)=>{const x=k*bw+Math.floor(k/12)*gap+bw*.1;let acc=0;
+  T.forEach(t=>{const v=M.temas[t.id][k];if(!v)return;const h=v/max*ih;mk('rect',{x,y:ih-acc-h,width:bw*.8,height:h,fill:C[t.slot-1]});acc+=h});});
+DATOS.anios.forEach((y,j)=>{const x0=j*(12*bw+gap);mk('line',{x1:x0,x2:x0+12*bw,y1:ih+.5,y2:ih+.5,stroke:'#1a1816'});
+  const t=mk('text',{x:x0+6*bw,y:H-4,'text-anchor':'middle',class:'yr'});t.textContent=y;});
 </script></body></html>
